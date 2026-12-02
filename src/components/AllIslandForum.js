@@ -3,17 +3,40 @@ import React, { useState, useEffect } from 'react';
 import { getForumData } from '../services/forumService';
 import './AllIslandForum.css';
 
+// Cache of the last forum data, shown instantly on the next visit while
+// fresh data is fetched in the background
+const FORUM_CACHE_KEY = 'forum_data_cache';
+
+const getCachedForums = () => {
+  try {
+    const cached = JSON.parse(localStorage.getItem(FORUM_CACHE_KEY));
+    return Array.isArray(cached) && cached.length > 0 ? cached : null;
+  } catch (e) {
+    return null;
+  }
+};
+
+const setCachedForums = (forums) => {
+  try {
+    localStorage.setItem(FORUM_CACHE_KEY, JSON.stringify(forums));
+  } catch (e) {
+    console.warn('Forum cache write error:', e);
+  }
+};
+
+const latestYear = (forums) => forums[forums.length - 1].year.toString();
+
 const AllIslandForum = () => {
-  const [loading, setLoading] = useState(true);
-  const [forums, setForums] = useState([]);
-  const [activeYear, setActiveYear] = useState(null);
+  const [cachedForums] = useState(getCachedForums);
+  const [loading, setLoading] = useState(!cachedForums);
+  const [forums, setForums] = useState(cachedForums || []);
+  const [activeYear, setActiveYear] = useState(cachedForums ? latestYear(cachedForums) : null);
 
   useEffect(() => {
     loadForumData();
   }, []);
 
   const loadForumData = async () => {
-    setLoading(true);
     try {
       // Check for forums from 2024 to 2028
       const years = [2024, 2025, 2026, 2027, 2028]; // Oldest to newest
@@ -21,12 +44,21 @@ const AllIslandForum = () => {
       // Fetch all years at once rather than one after another, so slow
       // connections wait for one round trip instead of five
       const results = await Promise.all(years.map(year => getForumData(year.toString())));
-      const forumsData = results.filter(Boolean);
+      // Round-trip through JSON so fresh data compares and caches the same way as cached data
+      const forumsData = JSON.parse(JSON.stringify(results.filter(Boolean)));
 
-      if (forumsData.length > 0) {
+      // Only update the page when something changed since the cached copy
+      if (JSON.stringify(forumsData) !== JSON.stringify(cachedForums || [])) {
         setForums(forumsData);
-        // Set active year to the latest one (newest year)
-        setActiveYear(forumsData[forumsData.length - 1].year.toString());
+        if (forumsData.length > 0) {
+          setCachedForums(forumsData);
+          // Keep the year the visitor picked if it still exists, otherwise show the newest
+          setActiveYear(current =>
+            forumsData.some(f => f.year.toString() === current) ? current : latestYear(forumsData)
+          );
+        } else {
+          localStorage.removeItem(FORUM_CACHE_KEY);
+        }
       }
     } catch (error) {
       console.error('Error loading forum data:', error);
