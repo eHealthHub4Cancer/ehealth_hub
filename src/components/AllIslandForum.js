@@ -17,15 +17,12 @@ const AllIslandForum = () => {
     try {
       // Check for forums from 2024 to 2028
       const years = [2024, 2025, 2026, 2027, 2028]; // Oldest to newest
-      const forumsData = [];
-      
-      for (const year of years) {
-        const data = await getForumData(year.toString());
-        if (data) {
-          forumsData.push(data);
-        }
-      }
-      
+
+      // Fetch all years at once rather than one after another, so slow
+      // connections wait for one round trip instead of five
+      const results = await Promise.all(years.map(year => getForumData(year.toString())));
+      const forumsData = results.filter(Boolean);
+
       if (forumsData.length > 0) {
         setForums(forumsData);
         // Set active year to the latest one (newest year)
