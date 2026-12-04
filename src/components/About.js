@@ -2,11 +2,33 @@ import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Users, UserRound, ArrowUpRight } from 'lucide-react';
 import './About.css';
+import { getSabMembers } from './api';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import overviewImage from '../Images/sliders/overview.jpeg';
 
 const About = () => {
+  const [advisoryMembers, setAdvisoryMembers] = useState([]);
+  const [advisoryLoading, setAdvisoryLoading] = useState(true);
+  const [advisoryError, setAdvisoryError] = useState(false);
+  const [advisoryRetry, setAdvisoryRetry] = useState(0);
+  const advisoryPageCount = Math.ceil(advisoryMembers.length / 3);
+  useEffect(() => {
+    const controller = new AbortController();
+    setAdvisoryLoading(true);
+    setAdvisoryError(false);
+    getSabMembers({ signal: controller.signal }).then(members => {
+      if (!controller.signal.aborted) {
+        setAdvisoryMembers(members);
+        setAdvisoryPage(0);
+      }
+    }).catch(() => {
+      if (!controller.signal.aborted) setAdvisoryError(true);
+    }).finally(() => {
+      if (!controller.signal.aborted) setAdvisoryLoading(false);
+    });
+    return () => controller.abort();
+  }, [advisoryRetry]);
   const [activeSection, setActiveSection] = useState('about');
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll('.about-page .content-section'));
@@ -45,10 +67,10 @@ const About = () => {
   }, []);
 
   useEffect(() => {
-    if (!advisoryAutoAllowed || !advisoryVisible || advisoryPaused || advisoryHovered || advisoryFocused) return;
-    const timer = window.setInterval(() => setAdvisoryPage(page => (page + 1) % 3), 10000);
+    if (advisoryPageCount <= 1 || !advisoryAutoAllowed || !advisoryVisible || advisoryPaused || advisoryHovered || advisoryFocused) return;
+    const timer = window.setInterval(() => setAdvisoryPage(page => (page + 1) % advisoryPageCount), 10000);
     return () => window.clearInterval(timer);
-  }, [advisoryAutoAllowed, advisoryVisible, advisoryPaused, advisoryHovered, advisoryFocused]);
+  }, [advisoryAutoAllowed, advisoryVisible, advisoryPaused, advisoryHovered, advisoryFocused, advisoryPageCount]);
   useEffect(() => {
     AOS.init({
       duration: 1000,
@@ -184,151 +206,31 @@ const About = () => {
                 onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setAdvisoryFocused(false); }}
                 onTouchStart={() => setAdvisoryPaused(true)}>
               <div className="advisory-board-grid" id="advisory-members" data-page={advisoryPage}>
-                <div className="advisory-member">
-                  <span className="advisory-avatar"><UserRound size={23} aria-hidden="true" /></span>
-                  <div className="member-info">
-                    <h4>
-                      <a href="https://www.leedsth.nhs.uk/about/press-media/media-experts/professor-geoff-hall/" 
-                         target="_blank" 
-                         rel="noopener noreferrer" 
-                         className="member-link">
-                        Professor Geoff Hall
-                        <ArrowUpRight size={16} aria-hidden="true" />
+                {advisoryLoading && <p role="status">Loading advisory board members…</p>}
+                {advisoryError && <p role="alert">Unable to load advisory board members. <button type="button" className="advisory-retry" onClick={() => setAdvisoryRetry(value => value + 1)}>Try again</button></p>}
+                {!advisoryLoading && !advisoryError && advisoryMembers.length === 0 && <p>Advisory board members will be listed here soon.</p>}
+                {advisoryMembers.map((member, index) => (
+                  <div className={`advisory-member${Math.floor(index / 3) !== advisoryPage ? ' advisory-page-hidden' : ''}`} key={member.id}>
+                    <span className="advisory-avatar"><UserRound size={23} aria-hidden="true" /></span>
+                    <div className="member-info">
+                      <h4>{member.profile_url ? <a href={member.profile_url} target="_blank" rel="noopener noreferrer" className="member-link">
+                        {member.name}<ArrowUpRight size={16} aria-hidden="true" />
                         <span className="advisory-sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </h4>
-                    <p>Professor of Digital Health, Leeds University, Chief Clinical Information Officer for Leeds Teaching Hospitals, UK</p>
+                      </a> : member.name}</h4>
+                      <p>{member.description}</p>
+                    </div>
                   </div>
-                </div>
-
-                <div className="advisory-member">
-                  <span className="advisory-avatar"><UserRound size={23} aria-hidden="true" /></span>
-                  <div className="member-info">
-                    <h4>
-                      <a href="https://www.abdn.ac.uk/people/lesley.anderson" 
-                         target="_blank" 
-                         rel="noopener noreferrer" 
-                         className="member-link">
-                        Professor Lesley Anderson
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                        <span className="advisory-sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </h4>
-                    <p>Professor in Health Data Science, University of Aberdeen, UK</p>
-                  </div>
-                </div>
-
-                <div className="advisory-member">
-                  <span className="advisory-avatar"><UserRound size={23} aria-hidden="true" /></span>
-                  <div className="member-info">
-                    <h4>
-                      <a href="https://www.bme.jhu.edu/people/faculty/paul-nagy/" 
-                         target="_blank" 
-                         rel="noopener noreferrer" 
-                         className="member-link">
-                        Associate Professor Paul Nagy
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                        <span className="advisory-sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </h4>
-                    <p>Program Director Informatics and Data Science, Johns Hopkins University, USA</p>
-                  </div>
-                </div>
-
-                <div className="advisory-member">
-                  <span className="advisory-avatar"><UserRound size={23} aria-hidden="true" /></span>
-                  <div className="member-info">
-                    <h4>
-                      <a href="https://ie.linkedin.com/in/angela-clayton-lea-mba-7970881b" 
-                         target="_blank" 
-                         rel="noopener noreferrer" 
-                         className="member-link">
-                        Ms Angela Clayton-Lea
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                        <span className="advisory-sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </h4>
-                    <p>Chief Executive Officer at Cancer Trials Ireland, Ireland</p>
-                  </div>
-                </div>
-
-                <div className="advisory-member">
-                  <span className="advisory-avatar"><UserRound size={23} aria-hidden="true" /></span>
-                  <div className="member-info">
-                    <h4>
-                      <a href="https://martincurley.eu/" 
-                         target="_blank" 
-                         rel="noopener noreferrer" 
-                         className="member-link">
-                        Prof Martin Curley
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                        <span className="advisory-sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </h4>
-                    <p>Professor of Innovation, Maynooth University and Digital Health Leader, Ireland</p>
-                  </div>
-                </div>
-
-                <div className="advisory-member">
-                  <span className="advisory-avatar"><UserRound size={23} aria-hidden="true" /></span>
-                  <div className="member-info">
-                    <h4>
-                      <a href="https://www.turing.ac.uk/people/external-researchers/debbie-keatley" 
-                         target="_blank" 
-                         rel="noopener noreferrer" 
-                         className="member-link">
-                        Ms Debbie Keatley
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                        <span className="advisory-sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </h4>
-                    <p>Member Data Advisory Board, Cancer Research UK and member of the Northern Ireland cancer Research Consumer Forum</p>
-                  </div>
-                </div>
-
-                <div className="advisory-member">
-                  <span className="advisory-avatar"><UserRound size={23} aria-hidden="true" /></span>
-                  <div className="member-info">
-                    <h4>
-                      <a href="https://uk.linkedin.com/in/xosegb" 
-                         target="_blank" 
-                         rel="noopener noreferrer" 
-                         className="member-link">
-                        Dr Xose Fernandez
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                        <span className="advisory-sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </h4>
-                    <p>Head Digital Oncology Network for Europe, IQVIA UK</p>
-                  </div>
-                </div>
-
-                <div className="advisory-member">
-                  <span className="advisory-avatar"><UserRound size={23} aria-hidden="true" /></span>
-                  <div className="member-info">
-                    <h4>
-                      <a href="https://ie.linkedin.com/in/gilles-ducorroy-9b90768" 
-                         target="_blank" 
-                         rel="noopener noreferrer" 
-                         className="member-link">
-                        Mr Gilles Ducorroy
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                        <span className="advisory-sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </h4>
-                    <p>Health &amp; Value and Pricing Reimbursement Director, Pfizer</p>
-                  </div>
-                </div>
+                ))}
               </div>
-              <nav className="advisory-pagination" aria-label="Advisory board pages">
-                {[0, 1, 2].map(page => (
+              {advisoryPageCount > 1 && <nav className="advisory-pagination" aria-label="Advisory board pages">
+                {Array.from({ length: advisoryPageCount }, (_, page) => (
                   <button key={page} type="button" aria-controls="advisory-members"
                     aria-label={`Show advisory board page ${page + 1}`}
                     aria-current={advisoryPage === page ? 'page' : undefined}
                     onClick={() => { setAdvisoryPage(page); setAdvisoryPaused(true); }}>{page + 1}</button>
                 ))}
-                <span className="advisory-page-status">Page {advisoryPage + 1} of 3</span>
-              </nav>
+                <span className="advisory-page-status">Page {advisoryPage + 1} of {advisoryPageCount}</span>
+              </nav>}
               </div>
             </div>
           </section>

@@ -23,3 +23,8 @@ export const getPeople = async () => {
 export const getPersonInformation = async (slug) => {
   return await fetchData(`${API_ENDPOINTS.PEOPLE_INFORMATION}${slug}/`);
 };
+
+// Public Scientific Advisory Board members, maintained in Django admin.
+export const getSabMembers = async (options = {}) => {
+  return await fetchData(API_ENDPOINTS.SAB_MEMBERS, { ...options, cache: "no-cache" });
+};

@@ -709,10 +709,7 @@
 
 .about-page #advisory-board .advisory-pagination { display: none; }
 @media (max-width: 768px) {
-  .about-page #advisory-board .advisory-board-grid[data-page="0"] .advisory-member:nth-child(n+4),
-  .about-page #advisory-board .advisory-board-grid[data-page="1"] .advisory-member:nth-child(-n+3),
-  .about-page #advisory-board .advisory-board-grid[data-page="1"] .advisory-member:nth-child(n+7),
-  .about-page #advisory-board .advisory-board-grid[data-page="2"] .advisory-member:nth-child(-n+6) {
+  .about-page #advisory-board .advisory-page-hidden {
     display: none;
   }
   .about-page #advisory-board .advisory-pagination {
@@ -816,3 +813,5 @@
   color: #7c94a0;
   stroke-width: 1.6;
 }
+
+.about-page #advisory-board .advisory-retry { font: inherit; color: #246879; text-decoration: underline; padding: 8px; }
