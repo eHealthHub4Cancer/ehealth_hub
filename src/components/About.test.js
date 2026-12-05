@@ -34,3 +34,14 @@ test('does not show pagination for a single group', async () => {
   await screen.findByText('Only member');
   await waitFor(() => expect(screen.queryByRole('navigation', { name: 'Advisory board pages' })).toBeNull());
 });
+
+test('shows the maintenance message for a missing SAB endpoint and recovers on retry', async () => {
+  getSabMembers.mockRejectedValueOnce(new Error('HTTP error! Status: 404')).mockResolvedValueOnce([
+    { id: 1, name: 'Available member', description: 'Researcher', profile_url: '' },
+  ]);
+  mount();
+  await screen.findByText('A little update behind the scenes');
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  await screen.findByText('Available member');
+  expect(screen.queryByRole('alert')).toBeNull();
+});

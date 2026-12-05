@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Users, UserRound, ArrowUpRight } from 'lucide-react';
+import { Users, UserRound, ArrowUpRight, Wrench, RefreshCw } from 'lucide-react';
 import './About.css';
 import { getSabMembers } from './api';
 import AOS from 'aos';
@@ -22,8 +22,8 @@ const About = () => {
         setAdvisoryMembers(members);
         setAdvisoryPage(0);
       }
-    }).catch(() => {
-      if (!controller.signal.aborted) setAdvisoryError(true);
+    }).catch(error => {
+      if (!controller.signal.aborted) setAdvisoryError(/\b404\b/.test(error.message) ? 'unavailable' : 'error');
     }).finally(() => {
       if (!controller.signal.aborted) setAdvisoryLoading(false);
     });
@@ -207,7 +207,14 @@ const About = () => {
                 onTouchStart={() => setAdvisoryPaused(true)}>
               <div className="advisory-board-grid" id="advisory-members" data-page={advisoryPage}>
                 {advisoryLoading && <p role="status">Loading advisory board members…</p>}
-                {advisoryError && <p role="alert">Unable to load advisory board members. <button type="button" className="advisory-retry" onClick={() => setAdvisoryRetry(value => value + 1)}>Try again</button></p>}
+                {advisoryError && <div className="advisory-unavailable" role="alert">
+                  <span className="advisory-unavailable-icon"><Wrench size={27} strokeWidth={1.6} aria-hidden="true" /></span>
+                  <h3>{advisoryError === 'unavailable' ? 'A little update behind the scenes' : 'Temporarily unavailable'}</h3>
+                  <p>{advisoryError === 'unavailable'
+                    ? 'Our advisory board section is being updated. Please check back soon.'
+                    : 'We couldn’t load the advisory board right now. Please try again in a moment.'}</p>
+                  <button type="button" className="advisory-retry" onClick={() => setAdvisoryRetry(value => value + 1)}><RefreshCw size={16} aria-hidden="true" />Try again</button>
+                </div>}
                 {!advisoryLoading && !advisoryError && advisoryMembers.length === 0 && <p>Advisory board members will be listed here soon.</p>}
                 {advisoryMembers.map((member, index) => (
                   <div className={`advisory-member${Math.floor(index / 3) !== advisoryPage ? ' advisory-page-hidden' : ''}`} key={member.id}>
