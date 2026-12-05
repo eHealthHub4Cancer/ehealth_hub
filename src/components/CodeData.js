@@ -1,56 +1,48 @@
-import React from 'react';
-import { Github, Archive, ExternalLink } from 'lucide-react';
-import './Resources.css';
+import React, { useState } from 'react';
+import { Github, Archive, ArrowUpRight, Database } from 'lucide-react';
+import './CodeData.css';
 
-const codeDataLinks = [
+const repositories = [
   {
-    id: 1,
-    title: 'GitHub Repository',
-    description: 'Access our open-source code, tools, and projects developed by the eHealth-Hub for Cancer research team.',
-    url: 'https://github.com/eHealthHub4Cancer',
-    icon: 'github'
+    name: 'OMOP ETL Setup',
+    description: 'Prepare an OMOP CDM 5.4 database in PostgreSQL: schemas, users, roles, tables, primary keys and indices. Includes optional CSV loading and Achilles steps, plus a local Docker configuration.',
+    url: 'https://github.com/eHealthHub4Cancer/etl_omop_setup',
+    tags: ['Python', 'PostgreSQL', 'OMOP CDM 5.4'],
   },
-  {
-    id: 2,
-    title: 'Zenodo Community',
-    description: 'Browse and download our published datasets, research outputs, and archived materials with DOIs for citation.',
-    url: 'https://zenodo.org/communities/ehealth4cancer/records?q=&l=list&p=1&s=10&sort=newest',
-    icon: 'archive'
-  }
 ];
 
 export default function CodeData() {
+  const [tab, setTab] = useState('repositories');
   return (
-    <div className="resources-page">
-      <header className="resources-header">
+    <div className="hub-code-page">
+      <header className="hub-code-header">
         <h1>Code &amp; Data</h1>
-        <p>Explore the code, datasets and archived research outputs from eHealthHub for Cancer.</p>
+        <p>Tools for research, shared code and archived outputs from eHealthHub for Cancer.</p>
       </header>
-          <div className="code-data-section">
-            <div className="code-data-grid">
-              {codeDataLinks.map(link => (
-                <a
-                  key={link.id}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`code-data-card ${link.icon}`}
-                >
-                  <div className="code-data-icon">
-                    {link.icon === 'github' ? <Github size={40} /> : <Archive size={40} />}
-                  </div>
-                  <div className="code-data-content">
-                    <h3>{link.title}</h3>
-                    <p>{link.description}</p>
-                  </div>
-                  <div className="code-data-action">
-                    <span>Visit</span>
-                    <ExternalLink size={16} />
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
+      <div className="hub-code-tabs" role="group" aria-label="Code and data collections">
+        <button type="button" aria-pressed={tab === 'repositories'} onClick={() => setTab('repositories')}><Github size={19} aria-hidden="true" />Repositories</button>
+        <button type="button" aria-pressed={tab === 'archive'} onClick={() => setTab('archive')}><Archive size={19} aria-hidden="true" />Research archive</button>
+      </div>
+      {tab === 'repositories' ? <section aria-labelledby="hub-repositories-heading">
+        <div className="hub-code-section-heading">
+          <div><h2 id="hub-repositories-heading">Research repositories</h2><p>Explore our tools and their documentation on GitHub.</p></div>
+          <a className="hub-code-browse" href="https://github.com/orgs/eHealthHub4Cancer/repositories" target="_blank" rel="noopener noreferrer">Browse all repositories<ArrowUpRight size={18} aria-hidden="true" /></a>
+        </div>
+        <div className="hub-repository-grid">
+          {repositories.map(repository => <article className="hub-repository" key={repository.url}>
+            <div className="hub-repository-icon"><Database size={25} aria-hidden="true" /></div>
+            <h3><a href={repository.url} target="_blank" rel="noopener noreferrer">{repository.name}</a></h3>
+            <p>{repository.description}</p>
+            <ul className="hub-repository-tags" aria-label="Technologies">{repository.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+            <a className="hub-repository-link" href={repository.url} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" />View repository<ArrowUpRight size={17} aria-hidden="true" /></a>
+          </article>)}
+        </div>
+      </section> : <section aria-labelledby="hub-archive-heading" className="hub-archive">
+        <Archive size={30} aria-hidden="true" />
+        <h2 id="hub-archive-heading">Research archive</h2>
+        <p>Find published datasets, research outputs and archived materials in our Zenodo community, with DOIs for citation.</p>
+        <a className="hub-code-browse" href="https://zenodo.org/communities/ehealth4cancer/records?q=&l=list&p=1&s=10&sort=newest" target="_blank" rel="noopener noreferrer">Browse Zenodo<ArrowUpRight size={18} aria-hidden="true" /></a>
+      </section>}
     </div>
   );
 }
