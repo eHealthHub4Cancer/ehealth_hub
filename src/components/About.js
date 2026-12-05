@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Users, UserRound, ArrowUpRight, Wrench, RefreshCw } from 'lucide-react';
 import './About.css';
+import { MdOutlineCampaign, MdOutlineSchool, MdOutlineHub, MdOutlineBiotech, MdOutlineGroups, MdOutlineInsights } from 'react-icons/md';
 import { getSabMembers } from './api';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -131,28 +132,28 @@ const About = () => {
             <div className="content-block">
               <div className="work-packages-list">
                 <div className="work-package-item">
-                  <span className="wp-number">WP1</span>
-                  <span className="wp-title">Project Management and Dissemination</span>
+                  <div className="wp-card-header"><span className="wp-material-icon"><MdOutlineCampaign size={28} aria-hidden="true" /></span><span className="wp-number">WP1</span></div>
+                  <h3 className="wp-title">Project Management and Dissemination</h3>
                 </div>
                 <div className="work-package-item">
-                  <span className="wp-number">WP2</span>
-                  <span className="wp-title">eHealth-Hub Training Academy for clinical cancer research</span>
+                  <div className="wp-card-header"><span className="wp-material-icon"><MdOutlineSchool size={28} aria-hidden="true" /></span><span className="wp-number">WP2</span></div>
+                  <h3 className="wp-title">eHealth-Hub Training Academy for clinical cancer research</h3>
                 </div>
                 <div className="work-package-item">
-                  <span className="wp-number">WP3</span>
-                  <span className="wp-title">eHealth-Hub Foundations for implementing cross-border federated eHealth (Retrospective Study of Data Quality at Source)</span>
+                  <div className="wp-card-header"><span className="wp-material-icon"><MdOutlineHub size={28} aria-hidden="true" /></span><span className="wp-number">WP3</span></div>
+                  <h3 className="wp-title">eHealth-Hub Foundations for implementing cross-border federated eHealth (Retrospective Study of Data Quality at Source)</h3>
                 </div>
                 <div className="work-package-item">
-                  <span className="wp-number">WP4</span>
-                  <span className="wp-title">Development of next-generation cancer data tools to facilitate clinical decisions</span>
+                  <div className="wp-card-header"><span className="wp-material-icon"><MdOutlineBiotech size={28} aria-hidden="true" /></span><span className="wp-number">WP4</span></div>
+                  <h3 className="wp-title">Development of next-generation cancer data tools to facilitate clinical decisions</h3>
                 </div>
                 <div className="work-package-item">
-                  <span className="wp-number">WP5</span>
-                  <span className="wp-title">Application of federated all-Ireland cancer eHealth research in cancer</span>
+                  <div className="wp-card-header"><span className="wp-material-icon"><MdOutlineGroups size={28} aria-hidden="true" /></span><span className="wp-number">WP5</span></div>
+                  <h3 className="wp-title">Application of federated all-Ireland cancer eHealth research in cancer</h3>
                 </div>
                 <div className="work-package-item">
-                  <span className="wp-number">WP6</span>
-                  <span className="wp-title">Population all-island studies cancer to inform public policy</span>
+                  <div className="wp-card-header"><span className="wp-material-icon"><MdOutlineInsights size={28} aria-hidden="true" /></span><span className="wp-number">WP6</span></div>
+                  <h3 className="wp-title">Population all-island studies cancer to inform public policy</h3>
                 </div>
               </div>
             </div>

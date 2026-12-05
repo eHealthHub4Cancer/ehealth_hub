@@ -866,57 +866,85 @@
 .about-page #advisory-board .advisory-unavailable .advisory-retry:hover { background: #eaf2f5; }
 .about-page #advisory-board .advisory-unavailable .advisory-retry:focus-visible { outline: 2px solid #287d8c; outline-offset: 3px; }
 
-/* Compact, consistent work package rows on desktop and mobile. */
+/* Work Packages: a responsive grid of softly framed cards. */
 .about-page #work-packages .work-packages-list {
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 .about-page #work-packages .work-package-item {
-  align-items: flex-start;
-  gap: 16px;
-  padding: 18px 20px;
-  background: #f9fbfc;
-  border: 1px solid #e0e8ed;
-  border-radius: 12px;
-  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  min-width: 0;
+  padding: 24px;
+  background: linear-gradient(145deg, #fff, #f7fafb);
+  border: 1px solid #dfe8ed;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(26, 62, 90, .035);
   transition: none;
 }
 .about-page #work-packages .work-package-item:hover {
   transform: none;
-  border-color: #e0e8ed;
-  box-shadow: none;
+  border-color: #dfe8ed;
+  box-shadow: 0 3px 12px rgba(26, 62, 90, .035);
+}
+.about-page #work-packages .wp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.about-page #work-packages .wp-material-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #eaf3f5;
+  color: #2e7180;
 }
 .about-page #work-packages .wp-number {
-  min-width: 52px;
-  padding: 7px 10px;
-  background: #e8f0f4;
-  color: #234f65;
-  border: 1px solid #d5e3ea;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 66px;
+  min-height: 40px;
+  padding: 8px 14px;
+  background: #1a3e5a;
+  border: 1px solid #1a3e5a;
   border-radius: 8px;
-  font-size: .85rem;
-  line-height: 1.5;
-  font-weight: 600;
-}
-.about-page #work-packages .wp-title {
-  min-width: 0;
-  color: #2f485b;
+  color: #fff;
   font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .03em;
+  align-self: auto;
+}
+.about-page #work-packages .wp-card-header {
+  flex-direction: row-reverse;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e3eaef;
+}
+.about-page #work-packages .wp-material-icon {
+  width: 44px;
+  height: 44px;
+  background: #eff5f7;
+  border-radius: 12px;
+  color: #477586;
+}
+
+.about-page #work-packages h3.wp-title {
+  margin: 0;
+  padding: 0;
+  color: #25465b;
+  font-size: 1.03rem;
   font-weight: 500;
   line-height: 1.75;
-  padding-top: 3px;
 }
-@media (max-width: 768px) {
-  .about-page #work-packages .work-package-item {
-    flex-direction: row;
-    padding: 16px;
-    gap: 12px;
-  }
-  .about-page #work-packages .wp-number {
-    min-width: 46px;
-    padding: 6px 8px;
-    font-size: .8rem;
-  }
-  .about-page #work-packages .wp-title {
-    font-size: .95rem;
-    padding-top: 1px;
-  }
+@media (max-width: 680px) {
+  .about-page #work-packages .work-packages-list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .about-page #work-packages .work-package-item { padding: 20px; gap: 16px; }
 }
