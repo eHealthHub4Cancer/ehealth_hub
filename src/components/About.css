@@ -865,3 +865,58 @@
 }
 .about-page #advisory-board .advisory-unavailable .advisory-retry:hover { background: #eaf2f5; }
 .about-page #advisory-board .advisory-unavailable .advisory-retry:focus-visible { outline: 2px solid #287d8c; outline-offset: 3px; }
+
+/* Compact, consistent work package rows on desktop and mobile. */
+.about-page #work-packages .work-packages-list {
+  gap: 12px;
+}
+.about-page #work-packages .work-package-item {
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #f9fbfc;
+  border: 1px solid #e0e8ed;
+  border-radius: 12px;
+  box-shadow: none;
+  transition: none;
+}
+.about-page #work-packages .work-package-item:hover {
+  transform: none;
+  border-color: #e0e8ed;
+  box-shadow: none;
+}
+.about-page #work-packages .wp-number {
+  min-width: 52px;
+  padding: 7px 10px;
+  background: #e8f0f4;
+  color: #234f65;
+  border: 1px solid #d5e3ea;
+  border-radius: 8px;
+  font-size: .85rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.about-page #work-packages .wp-title {
+  min-width: 0;
+  color: #2f485b;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.75;
+  padding-top: 3px;
+}
+@media (max-width: 768px) {
+  .about-page #work-packages .work-package-item {
+    flex-direction: row;
+    padding: 16px;
+    gap: 12px;
+  }
+  .about-page #work-packages .wp-number {
+    min-width: 46px;
+    padding: 6px 8px;
+    font-size: .8rem;
+  }
+  .about-page #work-packages .wp-title {
+    font-size: .95rem;
+    padding-top: 1px;
+  }
+}
