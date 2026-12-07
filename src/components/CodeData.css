@@ -1,0 +1,113 @@
+.hub-code-page { max-width: 1200px; margin: 0 auto; padding: 120px 40px 72px; font-family: 'Montserrat', sans-serif; color: #1a3e5a; }
+.hub-code-page h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.3; margin: 0 0 14px; letter-spacing: -.025em; }
+.hub-code-page p { color: #435c70; line-height: 1.8; }
+.hub-code-page .hub-code-header { max-width: 740px; margin-bottom: 28px; }
+.hub-code-page .hub-code-header p { font-size: 1.03rem; }
+.hub-code-page .hub-code-tabs { display: flex; flex-wrap: wrap; gap: 20px; border-bottom: 1px solid #dce5eb; margin-bottom: 32px; }
+.hub-code-page .hub-code-tabs button { display: inline-flex; align-items: center; gap: 9px; font: inherit; font-size: .94rem; min-height: 52px; padding: 10px 0 14px; border-bottom: 3px solid transparent; color: #526e80; }
+.hub-code-page .hub-code-tabs button[aria-pressed="true"] { color: #1a3e5a; border-bottom-color: #287c88; font-weight: 600; }
+.hub-code-page .hub-code-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 26px; }
+.hub-code-page h2 { font-size: 1.3rem; line-height: 1.5; font-weight: 600; margin: 0 0 8px; }
+.hub-code-page .hub-code-section-heading p { font-size: .93rem; margin: 0; }
+.hub-code-page .hub-code-browse { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid #ccdce5; background: #f2f7f9; border-radius: 8px; font-size: .85rem; font-weight: 600; color: #28566d; text-decoration: none; flex-shrink: 0; }
+.hub-code-page .hub-code-browse:hover { background: #e6f0f4; }
+.hub-code-page .hub-repository-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.hub-code-page .hub-repository { display: flex; flex-direction: column; min-width: 0; padding: 28px; background: #fff; border: 1px solid #dce6ec; border-radius: 14px; }
+.hub-code-page .hub-repository-icon { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; color: #367789; background: #edf5f7; border-radius: 11px; margin-bottom: 20px; }
+.hub-code-page .hub-repository h3 { font-size: 1.18rem; font-weight: 600; line-height: 1.5; margin: 0 0 14px; }
+.hub-code-page .hub-repository h3 a { color: #1a3e5a; text-decoration: none; }
+.hub-code-page .hub-repository h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hub-code-page .hub-repository p { font-size: .95rem; margin-bottom: 22px; }
+.hub-code-page .hub-repository-tags { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: 8px; margin: auto 0 22px; }
+.hub-code-page .hub-repository-tags li { font-size: .73rem; font-weight: 500; color: #486679; border: 1px solid #e0e8ed; background: #f6f9fa; padding: 5px 8px; border-radius: 5px; }
+.hub-code-page .hub-repository-link { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-top: 16px; border-top: 1px solid #e4ecf1; font-size: .88rem; font-weight: 600; text-decoration: none; color: #285f73; }
+.hub-code-page .hub-repository-link > svg:last-child { margin-left: auto; }
+.hub-code-page .hub-archive { max-width: 720px; padding: 30px 0; }
+.hub-code-page .hub-archive > svg { color: #367789; margin-bottom: 20px; }
+.hub-code-page .hub-archive p { margin: 14px 0 24px; }
+.hub-code-page a:focus-visible,
+.hub-code-page button:focus-visible { outline: 2px solid #287c88; outline-offset: 4px; }
+@media (max-width: 700px) {
+  .hub-code-page { padding: 112px 20px 44px; }
+  .hub-code-page .hub-code-section-heading { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .hub-code-page .hub-repository-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .hub-code-page .hub-repository { padding: 24px; }
+}
+
+/* Refined catalogue hierarchy without changing the collection structure. */
+.hub-code-page .hub-code-header { max-width: 760px; margin-bottom: 32px; }
+.hub-code-page .hub-code-tabs { gap: 28px; margin-bottom: 36px; }
+.hub-code-page .hub-code-tabs button { font-size: .92rem; color: #466174; }
+.hub-code-page .hub-code-section-heading { margin-bottom: 24px; }
+.hub-code-page .hub-code-section-heading h2 { font-size: 1.22rem; }
+.hub-code-page .hub-code-browse { background: #fff; border-color: #bfcfd9; box-shadow: 0 1px 3px #1a3e5a05; }
+.hub-code-page .hub-repository {
+  padding: 28px;
+  border-color: #d7e2e9;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px rgba(26, 62, 90, .035);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.hub-code-page .hub-repository-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.hub-code-page .hub-repository-heading > div:last-child { min-width: 0; }
+.hub-code-page .hub-repository-icon { margin: 0; flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: #eef4f7; color: #326c80; }
+.hub-code-page .hub-repository-kind { display: block; font-size: .72rem; color: #526e80; font-weight: 500; line-height: 1.6; margin-bottom: 4px; }
+.hub-code-page .hub-repository h3 { margin: 0; font-size: 1.18rem; line-height: 1.5; }
+.hub-code-page .hub-repository p { color: #3b5568; line-height: 1.85; }
+.hub-code-page .hub-repository-tags { gap: 7px; }
+.hub-code-page .hub-repository-tags li { background: #f2f6f8; border-color: #e3eaef; color: #3d5d72; }
+.hub-code-page .hub-repository-link { min-height: 48px; color: #285d72; padding-top: 18px; }
+.hub-code-page .hub-archive { max-width: 760px; padding: 30px; border: 1px solid #d7e2e9; border-radius: 12px; background: #fbfcfd; }
+.hub-code-page .hub-archive-heading { display: flex; align-items: center; gap: 16px; }
+.hub-code-page .hub-archive-heading h2 { margin: 0; }
+.hub-code-page .hub-archive-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; flex-shrink: 0; border-radius: 12px; background: #eef4f7; color: #326c80; }
+@media (hover: hover) {
+  .hub-code-page .hub-repository:hover { border-color: #a7c0cd; box-shadow: 0 5px 18px rgba(26, 62, 90, .065); }
+}
+@media (max-width: 700px) {
+  .hub-code-page .hub-code-tabs { gap: 22px; margin-bottom: 28px; }
+  .hub-code-page .hub-repository,
+  .hub-code-page .hub-archive { padding: 22px; }
+  .hub-code-page .hub-repository-heading { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-code-page .hub-repository { transition: none; }
+}
+
+/* A small icon flip keeps the repository content readable throughout. */
+.hub-code-page .hub-repository { position: relative; overflow: hidden; }
+.hub-code-page .hub-repository-icon { position: relative; perspective: 400px; background: transparent; }
+.hub-code-page .hub-repository-icon-front,
+.hub-code-page .hub-repository-icon-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  transition: transform .5s ease;
+}
+.hub-code-page .hub-repository-icon-front { background: #e8f1f5; color: #285d72; transform: rotateY(0); }
+.hub-code-page .hub-repository-icon-back { background: #1a3e5a; color: #fff; transform: rotateY(-180deg); }
+.hub-code-page .hub-repository p,
+.hub-code-page .hub-archive p { color: #2e485b; font-weight: 500; }
+.hub-code-page .hub-repository-kind { color: #3b5b70; font-weight: 600; }
+.hub-code-page .hub-repository-tags li { color: #304f64; }
+.hub-code-page .hub-code-header p,
+.hub-code-page .hub-code-section-heading p { color: #354f63; }
+@media (hover: hover) {
+  .hub-code-page .hub-repository:hover { background: #f8fbfd; border-color: #7fa8b9; box-shadow: 0 8px 24px rgba(26, 62, 90, .08); }
+  .hub-code-page .hub-repository:hover .hub-repository-icon-front { transform: rotateY(180deg); }
+  .hub-code-page .hub-repository:hover .hub-repository-icon-back { transform: rotateY(0); }
+}
+.hub-code-page .hub-repository:focus-within .hub-repository-icon-front { transform: rotateY(180deg); }
+.hub-code-page .hub-repository:focus-within .hub-repository-icon-back { transform: rotateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .hub-code-page .hub-repository-icon-front,
+  .hub-code-page .hub-repository-icon-back { transition: none; }
+  .hub-code-page .hub-repository:hover .hub-repository-icon-front,
+  .hub-code-page .hub-repository:focus-within .hub-repository-icon-front { transform: none; }
+  .hub-code-page .hub-repository:hover .hub-repository-icon-back,
+  .hub-code-page .hub-repository:focus-within .hub-repository-icon-back { transform: rotateY(-180deg); }
+}

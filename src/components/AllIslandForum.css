@@ -1116,3 +1116,26 @@
       break-inside: avoid;
     }
   }
+
+/* Aligned day disclosures using the original day-header treatment. */
+.forum-page .forum-day-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+  margin-bottom: 0;
+}
+.forum-page .forum-day-disclosure > summary::-webkit-details-marker { display: none; }
+.forum-page .forum-day-disclosure[open] > summary { margin-bottom: 20px; }
+.forum-page .forum-day-disclosure > summary .forum-day-chevron {
+  flex-shrink: 0;
+  color: #3b6b8f;
+  transition: transform .18s ease;
+}
+.forum-page .forum-day-disclosure[open] > summary .forum-day-chevron { transform: rotate(180deg); }
+.forum-page .forum-day-disclosure > summary:focus-visible { outline: 2px solid #3b6b8f; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .forum-page .forum-day-disclosure > summary .forum-day-chevron { transition: none; }
+}

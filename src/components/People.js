@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef, memo } from "react";
 import { Link } from "react-router-dom";
-import { Filter, RefreshCw, ArrowDown, Search } from "lucide-react";
+import { Filter, RefreshCw, ArrowDown, Search, ArrowUpRight } from "lucide-react";
 import "./People.css";
 import { useGlobalData } from "./globaldatacontext";
 import Loader from "./loader";
@@ -142,7 +142,7 @@ function People() {
       )}
       <div className="people-header">
         <div className="header-top">
-          <h1>People</h1>
+          <div className="people-heading"><h1>Meet the Team</h1><p>Meet the researchers and collaborators behind eHealthHub for Cancer.</p></div>
           <div className="people-search-wrap">
             <Search size={18} aria-hidden="true" />
           <label className="people-search-label" htmlFor="people-search">Find a person</label>
@@ -217,7 +217,7 @@ function People() {
                       ))}
                     </div>
                     {person.association && <p className="card-title">{person.association}</p>}
-                    <span className="view-profile">View profile →</span>
+                    <span className="view-profile">View profile <ArrowUpRight size={16} aria-hidden="true" /></span>
                   </div>
                 </Link>
               );
