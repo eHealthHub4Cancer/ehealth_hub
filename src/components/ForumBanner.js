@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Calendar, MapPin, Users, ArrowRight, Ticket } from "lucide-react";
+import { Calendar, MapPin, ArrowRight, Ticket } from "lucide-react";
 import { getForumData } from "../services/forumService";
 import "./ForumBanner.css";
 
@@ -30,7 +30,7 @@ function ForumBanner() {
     return () => clearInterval(timer);
   }, []);
 
-  // Registration link and speaker count come from the Forum admin
+  // Registration link comes from the Forum admin
   useEffect(() => {
     getForumData(FORUM_YEAR)
       .then(setForum)
@@ -41,7 +41,6 @@ function ForumBanner() {
   const isLive = now >= FORUM_START && now < FORUM_END;
   const isOver = now >= FORUM_END;
   const registrationOpen = !isOver && forum?.status === 'upcoming' && forum?.registrationLink;
-  const speakerCount = forum?.speakers?.length || 0;
 
   return (
     <section className="forum-hero">
@@ -80,7 +79,6 @@ function ForumBanner() {
           <ul className="forum-hero-facts">
             <li><Calendar size={18} /> 18–19 January 2027</li>
             <li><MapPin size={18} /> University of Limerick</li>
-            {speakerCount > 0 && <li><Users size={18} /> {speakerCount} speakers</li>}
           </ul>
 
           <div className="forum-hero-actions">
