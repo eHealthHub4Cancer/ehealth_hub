@@ -357,7 +357,7 @@
   }
 
   .admin-forum-container .add-item-form.speaker-form .speaker-talk-input {
-    grid-column: span 2;
+    grid-column: 1 / -1;
   }
 
   .admin-forum-container .add-item-form.speaker-form textarea,
@@ -1295,12 +1295,76 @@
     background: #2a5570;
   }
 /* Speaker photos */
+.admin-forum-container .speaker-photo-upload {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border: 2px dashed #d5dde3;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
 .speaker-photo-preview {
   width: 72px;
   height: 72px;
+  flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #e0e6ea;
+}
+
+.speaker-photo-preview.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f4f6;
+  color: #8a99a6;
+  font-size: 12px;
+}
+
+.speaker-photo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.btn-choose-photo {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #3b6b8f;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-choose-photo:hover {
+  background: #1a3e5a;
+}
+
+.btn-choose-photo.disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn-remove-photo {
+  padding: 8px 12px;
+  border: 1px solid #e0b4b4;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #b23b3b;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.speaker-photo-hint {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: #7a8894;
 }
 
 .speaker-photo-thumb {

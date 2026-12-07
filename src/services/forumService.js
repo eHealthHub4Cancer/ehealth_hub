@@ -195,6 +195,77 @@ import {
     }
   };
   
+  // Crop an image file to a centred square and shrink it, so stored thumbnails stay small (~30-60 KB)
+  const resizeToSquareJpeg = (file, size = 400, quality = 0.85) =>
+    new Promise((resolve, reject) => {
+      const img = new Image();
+      const objectUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        const side = Math.min(img.width, img.height);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.min(size, side);
+        canvas.height = canvas.width;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff'; // transparent PNGs get a white background
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(
+          img,
+          (img.width - side) / 2, (img.height - side) / 2, side, side,
+          0, 0, canvas.width, canvas.height
+        );
+        URL.revokeObjectURL(objectUrl);
+        canvas.toBlob(
+          blob => (blob ? resolve(blob) : reject(new Error('Could not process the image'))),
+          'image/jpeg',
+          quality
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Could not read the image. Please try a different file.'));
+      };
+      img.src = objectUrl;
+    });
+
+  // Upload speaker photo (resized to a 400px square thumbnail before upload)
+  export const uploadSpeakerPhoto = async (file, year) => {
+    try {
+      if (!file) {
+        throw new Error('No file provided');
+      }
+  
+      // Validate file type
+      const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+      if (!validTypes.includes(file.type)) {
+        throw new Error('Invalid file type. Please upload JPG, PNG, or WebP images.');
+      }
+  
+      // Validate file size (max 3MB)
+      const maxSize = 3 * 1024 * 1024; // 3MB
+      if (file.size > maxSize) {
+        throw new Error('Photo is larger than 3MB. Please choose a smaller photo.');
+      }
+  
+      const thumbnail = await resizeToSquareJpeg(file);
+  
+      // Create unique filename
+      const timestamp = Date.now();
+      const fileName = `speaker-photos/${year}/${timestamp}.jpg`;
+      const storageRef = ref(storage, fileName);
+      
+      // Upload file
+      const snapshot = await uploadBytes(storageRef, thumbnail, { contentType: 'image/jpeg' });
+      
+      // Get download URL
+      const downloadURL = await getDownloadURL(snapshot.ref);
+      
+      return downloadURL;
+    } catch (error) {
+      console.error("Error uploading speaker photo:", error);
+      throw error;
+    }
+  };
+  
   // Upload sponsor logo
   export const uploadSponsorLogo = async (file, year) => {
     try {

@@ -25,6 +25,7 @@ import {
   getForumData,
   uploadForumImage,
   uploadSponsorLogo,
+  uploadSpeakerPhoto,
   getUserRole,
   addBlogLink,
   removeBlogLink,
@@ -358,6 +359,7 @@ const AdminForum = () => {
   const [uploadingCover, setUploadingCover] = useState(false);
   const [uploadingHero, setUploadingHero] = useState(false);
   const [uploadingSponsorLogo, setUploadingSponsorLogo] = useState(false);
+  const [uploadingSpeakerPhoto, setUploadingSpeakerPhoto] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
 
@@ -518,6 +520,23 @@ const AdminForum = () => {
       showMessage('error', 'Error uploading logo: ' + error.message);
     } finally {
       setUploadingSponsorLogo(false);
+    }
+  };
+
+  const handleSpeakerPhotoUpload = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = ''; // allow choosing the same file again
+    if (!file) return;
+
+    setUploadingSpeakerPhoto(true);
+    try {
+      const photoUrl = await uploadSpeakerPhoto(file, selectedYear);
+      setNewSpeaker(prev => ({ ...prev, photo: photoUrl }));
+      showMessage('success', 'Speaker photo uploaded!');
+    } catch (error) {
+      showMessage('error', 'Error uploading photo: ' + error.message);
+    } finally {
+      setUploadingSpeakerPhoto(false);
     }
   };
 
@@ -1759,15 +1778,35 @@ const AdminForum = () => {
                   value={newSpeaker.talkTitle}
                   onChange={(e) => setNewSpeaker({ ...newSpeaker, talkTitle: e.target.value })}
                 />
-                <input
-                  type="url"
-                  placeholder="Photo URL - imgbb (optional)"
-                  value={newSpeaker.photo}
-                  onChange={(e) => setNewSpeaker({ ...newSpeaker, photo: e.target.value })}
-                />
-                {newSpeaker.photo && (
-                  <img src={newSpeaker.photo} alt="Speaker preview" className="speaker-photo-preview" />
-                )}
+                <div className="speaker-photo-upload">
+                  {newSpeaker.photo ? (
+                    <img src={newSpeaker.photo} alt="Speaker preview" className="speaker-photo-preview" />
+                  ) : (
+                    <div className="speaker-photo-preview placeholder">No photo</div>
+                  )}
+                  <div className="speaker-photo-controls">
+                    <label className={`btn-choose-photo ${uploadingSpeakerPhoto ? 'disabled' : ''}`}>
+                      {uploadingSpeakerPhoto ? 'Uploading...' : newSpeaker.photo ? 'Change photo' : 'Upload photo'}
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={handleSpeakerPhotoUpload}
+                        disabled={uploadingSpeakerPhoto}
+                        hidden
+                      />
+                    </label>
+                    {newSpeaker.photo && !uploadingSpeakerPhoto && (
+                      <button
+                        type="button"
+                        className="btn-remove-photo"
+                        onClick={() => setNewSpeaker({ ...newSpeaker, photo: '' })}
+                      >
+                        Remove photo
+                      </button>
+                    )}
+                    <span className="speaker-photo-hint">JPG, PNG or WebP, max 3MB. Cropped to a square automatically.</span>
+                  </div>
+                </div>
                 <input
                   type="url"
                   placeholder="LinkedIn URL (optional)"
@@ -1792,7 +1831,7 @@ const AdminForum = () => {
                     <button className="btn-cancel-edit" onClick={handleCancelEditSpeaker}>Cancel</button>
                   </div>
                 ) : (
-                  <button className="btn-add" onClick={handleAddSpeaker}>Add Speaker</button>
+                  <button className="btn-add" onClick={handleAddSpeaker} disabled={uploadingSpeakerPhoto}>Add Speaker</button>
                 )}
               </div>
 
