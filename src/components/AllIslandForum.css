@@ -1361,7 +1361,7 @@
   box-shadow: 0 2px 10px rgba(26, 62, 90, .025);
   transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
-.forum-page .speaker-name { color: #1a3e5a; font-size: 1.12rem; font-weight: 600; line-height: 1.5; }
+.forum-page .speaker-name { color: #111f2a; font-size: 1.12rem; font-weight: 600; line-height: 1.5; }
 .forum-page .speaker-title { color: #35566d; font-size: .92rem; font-weight: 500; line-height: 1.7; }
 .forum-page .speaker-org {
   display: flex;
@@ -1591,4 +1591,59 @@
 }
 @media print {
   .forum-page .gallery-btn { display: none; }
+}
+
+/* The talk itself is visible immediately; hover or tap reveals longer titles. */
+.forum-page .speaker-talk-preview .speaker-talk-trigger { align-items: flex-start; }
+.forum-page .speaker-talk-preview .speaker-talk-trigger > svg { margin-top: 3px; }
+.forum-page .speaker-talk-preview-copy { flex: 1; min-width: 0; }
+.forum-page .speaker-talk-preview-label {
+  display: block;
+  margin-bottom: 4px;
+  color: #527185;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.forum-page .speaker-talk-preview-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  color: #2f4d61;
+  font-size: .88rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.forum-page .speaker-talk-preview.is-open .speaker-talk-preview-title { -webkit-line-clamp: unset; }
+
+/* Clear, readable speaker-card text with a distinct name hierarchy. */
+.forum-page .speaker-name { color: #111f2a; font-weight: 700; }
+.forum-page .speaker-title { color: #385367; font-weight: 500; }
+.forum-page .speaker-org { color: #435c6e; font-weight: 500; }
+.forum-page .speaker-bio { color: #354b5b; font-weight: 500; }
+.forum-page .speaker-talk-preview-label { color: #365a70; font-weight: 600; }
+.forum-page .speaker-talk-preview-title {
+  color: #365367;
+  font-weight: 500;
+  font-style: normal;
+  font-size: .92rem;
+}
+
+/* Keep both icons in the label row, leaving the full width for the title. */
+.forum-page .speaker-talk-preview .speaker-talk-trigger {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+.forum-page .speaker-talk-preview-header { display: flex; align-items: center; gap: 7px; }
+.forum-page .speaker-talk-preview-header > svg { flex-shrink: 0; }
+.forum-page .speaker-talk-preview-header .speaker-talk-preview-label { margin-bottom: 0; }
+.forum-page .speaker-talk-preview-chevron { margin-left: auto; transition: transform 280ms ease; }
+.forum-page .speaker-talk-trigger[aria-expanded="true"] .speaker-talk-preview-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .forum-page .speaker-talk-preview-chevron { transition: none; }
 }

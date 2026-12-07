@@ -1,5 +1,5 @@
 // src/pages/AllIslandForum.js
-import React, { useState, useEffect, useId } from 'react';
+import React, { useState, useEffect } from 'react';
 import { getForumData } from '../services/forumService';
 import './AllIslandForum.css';
 import { MdExpandMore, MdOutlineMic, MdOutlineAccountBalance, MdOutlinePhotoLibrary, MdOpenInNew } from 'react-icons/md';
@@ -53,22 +53,27 @@ const SpeakerPhoto = ({ speaker }) => {
 };
 
 const SpeakerTalk = ({ title, hovered }) => {
+  // Correct known separator typos without altering compound words in other titles.
+  const displayTitle = title
+    .replace(/Prostate Cancer\s*-\s*Transformed/gi, 'Prostate Cancer – Transformed')
+    .replace(/CANDLE\s*-\s*Transforming/g, 'CANDLE – Transforming');
   const [manualOpen, setManualOpen] = useState(null);
-  const id = useId();
   const open = manualOpen === null ? hovered : manualOpen;
   useEffect(() => {
     if (!hovered) setManualOpen(value => value === false ? null : value);
   }, [hovered]);
   return (
-    <div className={`speaker-talk-disclosure${open ? ' is-open' : ''}`}>
-      <button type="button" className="speaker-talk-trigger" aria-expanded={open} aria-controls={id} onClick={() => setManualOpen(!open)}>
-        <MdOutlineMic size={17} aria-hidden="true" />
-        {open ? 'Hide talk title' : 'View talk title'}
-        <MdExpandMore size={20} aria-hidden="true" />
+    <div className={`speaker-talk-disclosure speaker-talk-preview${open ? ' is-open' : ''}`}>
+      <button type="button" className="speaker-talk-trigger" aria-expanded={open}
+        aria-label={`${open ? 'Collapse' : 'Read full'} talk title: ${displayTitle}`}
+        onClick={() => setManualOpen(!open)}>
+        <span className="speaker-talk-preview-header">
+          <MdOutlineMic size={17} aria-hidden="true" />
+          <span className="speaker-talk-preview-label">Talk</span>
+          <MdExpandMore className="speaker-talk-preview-chevron" size={20} aria-hidden="true" />
+        </span>
+        <span className="speaker-talk-preview-title">{displayTitle}</span>
       </button>
-      <div id={id} className="speaker-talk-reveal" aria-hidden={!open}>
-        <div className="speaker-talk-inner"><p className="speaker-talk">{title}</p></div>
-      </div>
     </div>
   );
 };
