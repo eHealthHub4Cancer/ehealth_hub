@@ -27,6 +27,31 @@ const setCachedForums = (forums) => {
 
 const latestYear = (forums) => forums[forums.length - 1].year.toString();
 
+// Speaker thumbnail, falling back to initials when there is no photo or it fails to load
+const SpeakerPhoto = ({ speaker }) => {
+  const [failed, setFailed] = useState(false);
+  const initials = (speaker.name || '')
+    .replace(/^(Prof\.?|Professor|Dr\.?|Mr\.?|Ms\.?|Mrs\.?)\s+/i, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part[0].toUpperCase())
+    .join('');
+
+  if (speaker.photo && !failed) {
+    return (
+      <img
+        src={speaker.photo}
+        alt={speaker.name}
+        className="speaker-photo"
+        loading="lazy"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+  return <div className="speaker-photo speaker-initials" aria-hidden="true">{initials}</div>;
+};
+
 const AllIslandForum = () => {
   const [cachedForums] = useState(getCachedForums);
   const [loading, setLoading] = useState(!cachedForums);
@@ -303,6 +328,73 @@ const AllIslandForum = () => {
               </div>
             )}
 
+            {/* Speakers Card */}
+            {currentForum.speakers && currentForum.speakers.length > 0 && (
+              <div className="content-card">
+                <div className="card-header">
+                  <h3>
+                    {currentForum.status === 'upcoming' ? 'Confirmed Speakers' : 'Featured Speakers'}
+                  </h3>
+                </div>
+                <div className="card-body">
+                  <div className="speakers-grid">
+                    {currentForum.speakers.map((speaker, index) => (
+                      <div key={speaker.id || index} className="speaker-card">
+                        <SpeakerPhoto speaker={speaker} />
+                        <div className="speaker-info">
+                          <h4 className="speaker-name">{speaker.name}</h4>
+                          {speaker.title && (
+                            <p className="speaker-title">{speaker.title}</p>
+                          )}
+                          {speaker.organization && (
+                            <p className="speaker-org">{speaker.organization}</p>
+                          )}
+                          {speaker.talkTitle && (
+                            <p className="speaker-talk">
+                              <span className="speaker-talk-label">Talk</span>
+                              {speaker.talkTitle}
+                            </p>
+                          )}
+                          {speaker.bio && (
+                            <p className="speaker-bio">{speaker.bio}</p>
+                          )}
+                          {(speaker.linkedIn || speaker.website) && (
+                            <div className="speaker-links">
+                              {speaker.linkedIn && (
+                                <a 
+                                  href={speaker.linkedIn} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer" 
+                                  className="speaker-link linkedin"
+                                  aria-label={`${speaker.name} LinkedIn profile`}
+                                >
+                                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                  </svg>
+                                  LinkedIn
+                                </a>
+                              )}
+                              {speaker.website && (
+                                <a 
+                                  href={speaker.website} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer" 
+                                  className="speaker-link website"
+                                  aria-label={`${speaker.name} personal website`}
+                                >
+                                  🌐 Website
+                                </a>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Agenda Card */}
             {currentForum.agendaItems && currentForum.agendaItems.length > 0 && (
               <div className="content-card">
@@ -372,23 +464,40 @@ const AllIslandForum = () => {
                               <span className="day-label">{day || 'Programme'}</span>
                               <MdExpandMore className="forum-day-chevron" size={26} aria-hidden="true" />
                             </summary>
-                            {groupedItems[day].map((item, index) => (
-                              <div key={item.id || index} className="agenda-item">
-                                <div className="agenda-time">{item.time}</div>
-                                <div className="agenda-details">
-                                  <h4>{item.title}</h4>
-                                  {item.speaker && (
-                                    <p className="agenda-speaker">
-                                      <span className="speaker-icon">👤</span>
-                                      {item.speaker}
-                                    </p>
-                                  )}
-                                  {item.description && (
-                                    <p className="agenda-description">{item.description}</p>
-                                  )}
-                                </div>
-                              </div>
-                            ))}
+                            {groupedItems[day].map((item, index) => {
+                              // Sessions show just time and title; speakers and details open from the arrow
+                              const hasDetails = item.speaker || item.description;
+                              const sessionTitle = (
+                                <>
+                                  <div className="agenda-time">{item.time}</div>
+                                  <h4 className="agenda-session-title">{item.title}</h4>
+                                  {hasDetails && <MdExpandMore className="agenda-session-chevron" size={22} aria-hidden="true" />}
+                                </>
+                              );
+                              if (!hasDetails) {
+                                return (
+                                  <div key={item.id || index} className="agenda-item agenda-session">
+                                    <div className="agenda-session-summary">{sessionTitle}</div>
+                                  </div>
+                                );
+                              }
+                              return (
+                                <details key={item.id || index} className="agenda-item agenda-session">
+                                  <summary className="agenda-session-summary">{sessionTitle}</summary>
+                                  <div className="agenda-session-details">
+                                    {item.speaker && (
+                                      <p className="agenda-speaker">
+                                        <span className="speaker-icon">👤</span>
+                                        {item.speaker}
+                                      </p>
+                                    )}
+                                    {item.description && (
+                                      <p className="agenda-description">{item.description}</p>
+                                    )}
+                                  </div>
+                                </details>
+                              );
+                            })}
                           </details>
                         ))}
                       </div>
@@ -420,66 +529,6 @@ const AllIslandForum = () => {
                   <p>
                     We look forward to welcoming you back for another engaging and collaborative Forum.
                   </p>
-                </div>
-              </div>
-            )}
-
-            {/* Speakers Card */}
-            {currentForum.speakers && currentForum.speakers.length > 0 && (
-              <div className="content-card">
-                <div className="card-header">
-                  <h3>
-                    {currentForum.status === 'upcoming' ? 'Confirmed Speakers' : 'Featured Speakers'}
-                  </h3>
-                </div>
-                <div className="card-body">
-                  <div className="speakers-grid">
-                    {currentForum.speakers.map((speaker, index) => (
-                      <div key={speaker.id || index} className="speaker-card">
-                        <div className="speaker-info">
-                          <h4 className="speaker-name">{speaker.name}</h4>
-                          {speaker.title && (
-                            <p className="speaker-title">{speaker.title}</p>
-                          )}
-                          {speaker.organization && (
-                            <p className="speaker-org">{speaker.organization}</p>
-                          )}
-                          {speaker.bio && (
-                            <p className="speaker-bio">{speaker.bio}</p>
-                          )}
-                          {(speaker.linkedIn || speaker.website) && (
-                            <div className="speaker-links">
-                              {speaker.linkedIn && (
-                                <a 
-                                  href={speaker.linkedIn} 
-                                  target="_blank" 
-                                  rel="noopener noreferrer" 
-                                  className="speaker-link linkedin"
-                                  aria-label={`${speaker.name} LinkedIn profile`}
-                                >
-                                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                                  </svg>
-                                  LinkedIn
-                                </a>
-                              )}
-                              {speaker.website && (
-                                <a 
-                                  href={speaker.website} 
-                                  target="_blank" 
-                                  rel="noopener noreferrer" 
-                                  className="speaker-link website"
-                                  aria-label={`${speaker.name} personal website`}
-                                >
-                                  🌐 Website
-                                </a>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
                 </div>
               </div>
             )}

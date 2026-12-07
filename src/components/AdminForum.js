@@ -127,10 +127,12 @@ const SortableSpeakerItem = ({ speaker, index, totalItems, isEditing, onEdit, on
       <div className="drag-handle" {...attributes} {...listeners}>
         <span className="drag-icon">⋮⋮</span>
       </div>
+      {speaker.photo && <img src={speaker.photo} alt={speaker.name} className="speaker-photo-thumb" />}
       <div className="link-info">
         <strong>{speaker.name}</strong>
         {speaker.title && <p style={{margin: '4px 0', color: '#666'}}>{speaker.title}</p>}
         {speaker.organization && <p style={{margin: '4px 0', color: '#666'}}>{speaker.organization}</p>}
+        {speaker.talkTitle && <p style={{margin: '4px 0', color: '#1a3e5a', fontStyle: 'italic'}}>Talk: {speaker.talkTitle}</p>}
         {speaker.bio && <p style={{margin: '4px 0', fontSize: '14px', color: '#777'}}>{speaker.bio}</p>}
         <div style={{marginTop: '8px', display: 'flex', gap: '12px'}}>
           {speaker.linkedIn && (
@@ -338,6 +340,8 @@ const AdminForum = () => {
     name: '', 
     title: '', 
     organization: '', 
+    talkTitle: '', 
+    photo: '', 
     bio: '', 
     linkedIn: '', 
     website: '' 
@@ -831,7 +835,7 @@ const AdminForum = () => {
         ...prev,
         speakers: [...prev.speakers, speaker]
       }));
-      setNewSpeaker({ name: '', title: '', organization: '', bio: '', linkedIn: '', website: '' });
+      setNewSpeaker({ name: '', title: '', organization: '', talkTitle: '', photo: '', bio: '', linkedIn: '', website: '' });
       showMessage('success', 'Speaker added!');
     } catch (error) {
       showMessage('error', 'Error adding speaker: ' + error.message);
@@ -857,6 +861,8 @@ const AdminForum = () => {
       name: speaker.name,
       title: speaker.title || '',
       organization: speaker.organization || '',
+      talkTitle: speaker.talkTitle || '',
+      photo: speaker.photo || '',
       bio: speaker.bio || '',
       linkedIn: speaker.linkedIn || '',
       website: speaker.website || ''
@@ -879,7 +885,7 @@ const AdminForum = () => {
       await saveForumData(selectedYear, { ...formData, speakers: updatedSpeakers });
       setFormData(prev => ({ ...prev, speakers: updatedSpeakers }));
       setEditingSpeaker(null);
-      setNewSpeaker({ name: '', title: '', organization: '', bio: '', linkedIn: '', website: '' });
+      setNewSpeaker({ name: '', title: '', organization: '', talkTitle: '', photo: '', bio: '', linkedIn: '', website: '' });
       showMessage('success', 'Speaker updated!');
     } catch (error) {
       showMessage('error', 'Error updating speaker: ' + error.message);
@@ -888,7 +894,7 @@ const AdminForum = () => {
 
   const handleCancelEditSpeaker = () => {
     setEditingSpeaker(null);
-    setNewSpeaker({ name: '', title: '', organization: '', bio: '', linkedIn: '', website: '' });
+    setNewSpeaker({ name: '', title: '', organization: '', talkTitle: '', photo: '', bio: '', linkedIn: '', website: '' });
   };
 
   const handleMoveSpeaker = async (speakerId, direction) => {
@@ -1746,6 +1752,21 @@ const AdminForum = () => {
                   value={newSpeaker.organization}
                   onChange={(e) => setNewSpeaker({ ...newSpeaker, organization: e.target.value })}
                 />
+                <input
+                  type="text"
+                  placeholder="Talk title (optional)"
+                  value={newSpeaker.talkTitle}
+                  onChange={(e) => setNewSpeaker({ ...newSpeaker, talkTitle: e.target.value })}
+                />
+                <input
+                  type="url"
+                  placeholder="Photo URL from imgbb, e.g. https://i.ibb.co/... (optional)"
+                  value={newSpeaker.photo}
+                  onChange={(e) => setNewSpeaker({ ...newSpeaker, photo: e.target.value })}
+                />
+                {newSpeaker.photo && (
+                  <img src={newSpeaker.photo} alt="Speaker preview" className="speaker-photo-preview" />
+                )}
                 <input
                   type="url"
                   placeholder="LinkedIn URL (optional)"

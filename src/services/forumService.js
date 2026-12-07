@@ -493,6 +493,7 @@ import {
         name: speakerData.name || '',
         title: speakerData.title || '',
         organization: speakerData.organization || '',
+        talkTitle: speakerData.talkTitle || '',
         bio: speakerData.bio || '',
         photo: speakerData.photo || '',
         linkedIn: speakerData.linkedIn || '', // Added LinkedIn

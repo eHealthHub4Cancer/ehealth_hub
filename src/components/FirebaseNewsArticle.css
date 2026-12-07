@@ -251,25 +251,25 @@
 }
 
 /* Speaker Info */
-.speaker-info {
+.fb-article-container .speaker-info {
   margin-bottom: 30px;
 }
 
-.speaker-card {
+.fb-article-container .speaker-card {
   padding: 20px;
   background: linear-gradient(135deg, #1a3e5a 0%, #2d5a7b 100%);
   border-radius: 12px;
   color: white;
 }
 
-.speaker-card h3 {
+.fb-article-container .speaker-card h3 {
   font-size: 0.875rem;
   margin: 0 0 8px;
   opacity: 0.8;
   text-transform: uppercase;
 }
 
-.speaker-card p {
+.fb-article-container .speaker-card p {
   margin: 0;
   font-size: 1.125rem;
 }

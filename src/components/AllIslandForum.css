@@ -1139,3 +1139,159 @@
 @media (prefers-reduced-motion: reduce) {
   .forum-page .forum-day-disclosure > summary .forum-day-chevron { transition: none; }
 }
+
+/* ========== COLLAPSIBLE AGENDA SESSIONS ========== */
+/* Each session shows time and title; speakers and details open from the arrow */
+.forum-page .agenda-session {
+  display: block;
+  padding: 0;
+  margin-bottom: 10px;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forum-page .agenda-session-summary {
+  display: grid;
+  grid-template-columns: 120px 1fr 24px;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 20px;
+  list-style: none;
+}
+
+.forum-page summary.agenda-session-summary {
+  cursor: pointer;
+}
+
+.forum-page summary.agenda-session-summary::-webkit-details-marker {
+  display: none;
+}
+
+.forum-page details.agenda-session:hover,
+.forum-page details.agenda-session[open] {
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(26, 62, 90, 0.08);
+}
+
+.forum-page .agenda-session .agenda-time {
+  padding-top: 0;
+}
+
+.forum-page .agenda-session-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.forum-page .agenda-session-chevron {
+  color: #3b6b8f;
+  transition: transform 0.18s ease;
+}
+
+.forum-page details.agenda-session[open] .agenda-session-chevron {
+  transform: rotate(180deg);
+}
+
+.forum-page summary.agenda-session-summary:focus-visible {
+  outline: 2px solid #3b6b8f;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+/* Lines up with the title column */
+.forum-page .agenda-session-details {
+  padding: 0 64px 18px 164px;
+}
+
+/* ========== SPEAKER PHOTOS & TALK TITLES ========== */
+.forum-page .speaker-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.forum-page .speaker-info {
+  flex: 1;
+  min-width: 0;
+  /* Undo the global .speaker-info box from News/NewsArticle.css */
+  padding: 0;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.forum-page .speaker-photo {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px #3b6b8f, 0 6px 14px rgba(26, 62, 90, 0.18);
+}
+
+.forum-page .speaker-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a3e5a, #3b6b8f);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.forum-page .speaker-talk {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #eaf3f8;
+  color: #1a3e5a;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.forum-page .speaker-talk-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3b6b8f;
+}
+
+@media (max-width: 768px) {
+  .forum-page .agenda-session-summary {
+    grid-template-columns: 1fr 24px;
+    gap: 4px 12px;
+    padding: 14px 16px;
+  }
+
+  .forum-page .agenda-session .agenda-time {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+    border-bottom: none;
+    font-size: 14px;
+  }
+
+  .forum-page .agenda-session-title {
+    font-size: 16px;
+  }
+
+  .forum-page .agenda-session-details {
+    padding: 0 16px 16px;
+  }
+
+  .forum-page .speaker-photo {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forum-page .agenda-session-chevron {
+    transition: none;
+  }
+}
