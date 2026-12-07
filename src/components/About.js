@@ -8,8 +8,24 @@ import AOS from 'aos';
 import 'aos/dist/aos.css';
 import overviewImage from '../Images/sliders/overview.jpeg';
 
+const sabPreviewMembers = [
+  { id: 'preview-1', name: 'Prof. Alex Morgan', description: 'Professor of Digital Health, Example University, Ireland' },
+  { id: 'preview-2', name: 'Dr. Sam Taylor', description: 'Health Data Scientist, Example Research Institute, United Kingdom' },
+  { id: 'preview-3', name: 'Prof. Jordan Lee', description: 'Professor of Cancer Informatics, Example University, United States' },
+  { id: 'preview-4', name: 'Dr. Casey Quinn', description: 'Clinical Research Lead, Example Cancer Centre, Ireland' },
+  { id: 'preview-5', name: 'Prof. Riley Patel', description: 'Professor of Innovation and Digital Health, Example University' },
+  { id: 'preview-6', name: 'Ms. Jamie Walsh', description: 'Patient and Public Involvement Representative, Example Research Forum' },
+  { id: 'preview-7', name: 'Dr. Avery Chen', description: 'Director of Oncology Data Research, Example Research Network' },
+  { id: 'preview-8', name: 'Mr. Cameron Byrne', description: 'Research Policy and Partnerships Lead, Example Organisation' },
+];
+
 const About = () => {
-  const { members: advisoryMembers, loading: advisoryLoading, error: advisoryError, retry: retryAdvisory } = useSabMembers();
+  const sab = useSabMembers();
+  const previewSab = process.env.NODE_ENV === 'development' && new URLSearchParams(window.location.search).get('sabPreview') === '1';
+  const advisoryMembers = previewSab ? sabPreviewMembers : sab.members;
+  const advisoryLoading = previewSab ? false : sab.loading;
+  const advisoryError = previewSab ? false : sab.error;
+  const retryAdvisory = sab.retry;
   const advisoryPageCount = Math.ceil(advisoryMembers.length / 3);
   const [activeSection, setActiveSection] = useState('about');
   useEffect(() => {
@@ -185,6 +201,7 @@ const About = () => {
           <section id="advisory-board" className="content-section" data-aos="fade-up">
             <h2 className="advisory-heading"><Users size={27} aria-hidden="true" /><span>eHealth Hub for Cancer Scientific Advisory Board</span></h2>
             <div className="content-block"> 
+              {previewSab && <p className="sab-preview-notice">Layout preview — fictional sample members. These are not the actual advisory board.</p>}
               <div className="advisory-carousel" ref={advisoryRef}
                 onMouseEnter={() => setAdvisoryHovered(true)} onMouseLeave={() => setAdvisoryHovered(false)}
                 onFocusCapture={() => setAdvisoryFocused(true)}
