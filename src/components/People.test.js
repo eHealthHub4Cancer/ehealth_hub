@@ -57,7 +57,7 @@ test('badge picker closes outside and on Escape, but stays open inside', () => {
   expect(picker).toHaveAttribute('open');
   fireEvent.pointerDown(screen.getByLabelText('Category 0'));
   expect(picker).toHaveAttribute('open');
-  fireEvent.pointerDown(screen.getByRole('heading', { name: 'People' }));
+  fireEvent.pointerDown(screen.getByRole('heading', { name: 'Meet the Team' }));
   expect(picker).not.toHaveAttribute('open');
   fireEvent.click(summary);
   fireEvent.keyDown(document, { key: 'Escape' });

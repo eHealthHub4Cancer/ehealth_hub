@@ -30,16 +30,17 @@ export default function CodeData() {
         </div>
         <div className="hub-repository-grid">
           {repositories.map(repository => <article className="hub-repository" key={repository.url}>
-            <div className="hub-repository-icon"><Database size={25} aria-hidden="true" /></div>
-            <h3><a href={repository.url} target="_blank" rel="noopener noreferrer">{repository.name}</a></h3>
+            <div className="hub-repository-heading">
+              <div className="hub-repository-icon" aria-hidden="true"><span className="hub-repository-icon-front"><Database size={25} /></span><span className="hub-repository-icon-back"><Github size={25} /></span></div>
+              <div><span className="hub-repository-kind">Research software</span><h3><a href={repository.url} target="_blank" rel="noopener noreferrer">{repository.name}</a></h3></div>
+            </div>
             <p>{repository.description}</p>
             <ul className="hub-repository-tags" aria-label="Technologies">{repository.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
             <a className="hub-repository-link" href={repository.url} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" />View repository<ArrowUpRight size={17} aria-hidden="true" /></a>
           </article>)}
         </div>
       </section> : <section aria-labelledby="hub-archive-heading" className="hub-archive">
-        <Archive size={30} aria-hidden="true" />
-        <h2 id="hub-archive-heading">Research archive</h2>
+        <div className="hub-archive-heading"><span className="hub-archive-icon"><Archive size={28} aria-hidden="true" /></span><div><span className="hub-repository-kind">Published research outputs</span><h2 id="hub-archive-heading">Zenodo community</h2></div></div>
         <p>Find published datasets, research outputs and archived materials in our Zenodo community, with DOIs for citation.</p>
         <a className="hub-code-browse" href="https://zenodo.org/communities/ehealth4cancer/records?q=&l=list&p=1&s=10&sort=newest" target="_blank" rel="noopener noreferrer">Browse Zenodo<ArrowUpRight size={18} aria-hidden="true" /></a>
       </section>}

@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { getForumData } from '../services/forumService';
 import './AllIslandForum.css';
+import { MdExpandMore } from 'react-icons/md';
 
 // Cache of the last forum data, shown instantly on the next visit while
 // fresh data is fetched in the background
@@ -362,17 +363,15 @@ const AllIslandForum = () => {
                       return numA - numB;
                     });
 
-                    const hasMultipleDays = sortedDays.some(d => d !== '');
 
                     return (
                       <div className="agenda-list">
                         {sortedDays.map((day, dayIndex) => (
-                          <div key={day || 'no-day'} className="agenda-day-group">
-                            {hasMultipleDays && day && (
-                              <div className={`agenda-day-header ${day.toLowerCase().replace(' ', '-')}`}>
-                                <span className="day-label">{day}</span>
-                              </div>
-                            )}
+                          <details key={`${activeYear}-${day || 'programme'}`} className="agenda-day-group forum-day-disclosure" open={dayIndex === 0}>
+                            <summary className={`agenda-day-header ${day.toLowerCase().replace(' ', '-')}`}>
+                              <span className="day-label">{day || 'Programme'}</span>
+                              <MdExpandMore className="forum-day-chevron" size={26} aria-hidden="true" />
+                            </summary>
                             {groupedItems[day].map((item, index) => (
                               <div key={item.id || index} className="agenda-item">
                                 <div className="agenda-time">{item.time}</div>
@@ -390,7 +389,7 @@ const AllIslandForum = () => {
                                 </div>
                               </div>
                             ))}
-                          </div>
+                          </details>
                         ))}
                       </div>
                     );

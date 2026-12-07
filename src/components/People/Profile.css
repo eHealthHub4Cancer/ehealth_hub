@@ -401,3 +401,46 @@
   .profile-container .person-about-details .research-areas-grid,
   .profile-container .person-about-details .initiatives-grid { padding-left: 16px; padding-right: 16px; }
 }
+
+/* Clean paper-like surfaces, keeping the original profile layout. */
+.profile-container .profile-hero,
+.profile-container .content-section {
+  background: #fff;
+  border: 1px solid #dfe4e8;
+  border-radius: 5px;
+  box-shadow: 0 2px 3px rgba(26, 62, 90, .025), 0 8px 24px rgba(26, 62, 90, .04);
+}
+.profile-container .profile-hero::before,
+.profile-container .profile-hero::after,
+.profile-container .content-section::before,
+.profile-container .content-section::after {
+  display: none;
+}
+
+/* Consistent typography and page spacing for the paper-style profiles. */
+.profile-container .profile-sections { gap: 18px; }
+.profile-container .profile-hero { margin-bottom: 18px; }
+.profile-container .profile-sections > .content-section {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 32px;
+}
+.profile-container .person-section-heading { margin-bottom: 22px; }
+.profile-container .person-section-heading h2,
+.profile-container .person-output-toggle {
+  font-size: 1.4rem;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.profile-container .bio-paragraph { color: #354f62; line-height: 1.85; }
+.profile-container .bio-paragraph p { margin-bottom: 18px; }
+.profile-container .bio-paragraph > :last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .profile-container .profile-sections { gap: 14px; }
+  .profile-container .profile-hero { padding: 24px 20px; margin-bottom: 14px; }
+  .profile-container .profile-sections > .content-section { padding: 24px 20px; }
+  .profile-container .person-section-heading { margin-bottom: 18px; }
+  .profile-container .person-section-heading h2,
+  .profile-container .person-output-toggle { font-size: 1.25rem; }
+}
