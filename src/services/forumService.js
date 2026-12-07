@@ -502,10 +502,13 @@ import {
   
       const newAgendaItem = {
         id: Date.now().toString(),
+        day: agendaData.day || '',
         time: agendaData.time || '',
         title: agendaData.title || '',
         description: agendaData.description || '',
         speaker: agendaData.speaker || '',
+        isSession: !!agendaData.isSession,
+        isBreak: !!agendaData.isBreak,
         addedAt: Timestamp.now()
       };
   

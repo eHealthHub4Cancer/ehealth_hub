@@ -72,6 +72,11 @@ const SortableAgendaItem = ({ item, index, totalItems, isEditing, onEdit, onRemo
       {item.day && <div className={`agenda-day-badge ${item.day.toLowerCase().replace(' ', '-')}`}>{item.day}</div>}
       <div className="agenda-time">{item.time}</div>
       <div className="agenda-details">
+        {(item.isSession || item.isBreak) && (
+          <span className={`agenda-type-badge ${item.isSession ? 'session' : 'break'}`}>
+            {item.isSession ? 'Session heading' : 'Break'}
+          </span>
+        )}
         <strong>{item.title}</strong>
         {item.speaker && <p className="agenda-speaker">Speaker: {item.speaker}</p>}
         {item.description && <p className="agenda-description">{item.description}</p>}
@@ -336,7 +341,7 @@ const AdminForum = () => {
   const [newBlogLink, setNewBlogLink] = useState({ title: '', url: '' });
   const [newNewsLink, setNewNewsLink] = useState({ title: '', url: '' });
   const [newResource, setNewResource] = useState({ title: '', url: '' });
-  const [newAgendaItem, setNewAgendaItem] = useState({ day: '', time: '', title: '', description: '', speaker: '' });
+  const [newAgendaItem, setNewAgendaItem] = useState({ day: '', time: '', title: '', description: '', speaker: '', isSession: false, isBreak: false });
   const [newSpeaker, setNewSpeaker] = useState({ 
     name: '', 
     title: '', 
@@ -752,8 +757,9 @@ const AdminForum = () => {
 
   // Agenda handlers
   const handleAddAgendaItem = async () => {
-    if (!newAgendaItem.title) {
-      showMessage('error', 'Please fill in the session title');
+    // Talks may not have a title yet, so a speaker is enough
+    if (!newAgendaItem.title.trim() && !newAgendaItem.speaker.trim()) {
+      showMessage('error', 'Please fill in a title or a speaker');
       return;
     }
     
@@ -763,7 +769,7 @@ const AdminForum = () => {
         ...prev,
         agendaItems: [...prev.agendaItems, item]
       }));
-      setNewAgendaItem({ day: '', time: '', title: '', description: '', speaker: '' });
+      setNewAgendaItem({ day: '', time: '', title: '', description: '', speaker: '', isSession: false, isBreak: false });
       showMessage('success', 'Agenda item added!');
     } catch (error) {
       showMessage('error', 'Error adding agenda item: ' + error.message);
@@ -790,13 +796,16 @@ const AdminForum = () => {
       time: item.time,
       title: item.title,
       description: item.description || '',
-      speaker: item.speaker || ''
+      speaker: item.speaker || '',
+      isSession: !!item.isSession,
+      isBreak: !!item.isBreak
     });
   };
 
   const handleSaveAgendaItem = async () => {
-    if (!newAgendaItem.title) {
-      showMessage('error', 'Please fill in the session title');
+    // Talks may not have a title yet, so a speaker is enough
+    if (!newAgendaItem.title.trim() && !newAgendaItem.speaker.trim()) {
+      showMessage('error', 'Please fill in a title or a speaker');
       return;
     }
 
@@ -810,7 +819,7 @@ const AdminForum = () => {
       await saveForumData(selectedYear, { ...formData, agendaItems: updatedItems });
       setFormData(prev => ({ ...prev, agendaItems: updatedItems }));
       setEditingAgendaItem(null);
-      setNewAgendaItem({ day: '', time: '', title: '', description: '', speaker: '' });
+      setNewAgendaItem({ day: '', time: '', title: '', description: '', speaker: '', isSession: false, isBreak: false });
       showMessage('success', 'Agenda item updated!');
     } catch (error) {
       showMessage('error', 'Error updating agenda item: ' + error.message);
@@ -819,7 +828,7 @@ const AdminForum = () => {
 
   const handleCancelEditAgendaItem = () => {
     setEditingAgendaItem(null);
-    setNewAgendaItem({ day: '', time: '', title: '', description: '', speaker: '' });
+    setNewAgendaItem({ day: '', time: '', title: '', description: '', speaker: '', isSession: false, isBreak: false });
   };
 
   const handleMoveAgendaItem = async (itemId, direction) => {
@@ -1689,7 +1698,7 @@ const AdminForum = () => {
                 />
                 <input
                   type="text"
-                  placeholder="Session title *"
+                  placeholder="Title (or leave blank and add the speaker)"
                   value={newAgendaItem.title}
                   onChange={(e) => setNewAgendaItem({ ...newAgendaItem, title: e.target.value })}
                 />
@@ -1705,6 +1714,26 @@ const AdminForum = () => {
                   onChange={(e) => setNewAgendaItem({ ...newAgendaItem, description: e.target.value })}
                   rows="2"
                 />
+                <div className="agenda-type-options">
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={newAgendaItem.isSession}
+                      onChange={(e) => setNewAgendaItem({ ...newAgendaItem, isSession: e.target.checked, isBreak: false })}
+                    />
+                    This is a session heading
+                    <span>The talks below it are listed under this session, up to the next heading or break.</span>
+                  </label>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={newAgendaItem.isBreak}
+                      onChange={(e) => setNewAgendaItem({ ...newAgendaItem, isBreak: e.target.checked, isSession: false })}
+                    />
+                    Break between sessions
+                    <span>For registration, breaks and lunch, so they show on their own outside a session.</span>
+                  </label>
+                </div>
                 {editingAgendaItem ? (
                   <div className="edit-buttons">
                     <button className="btn-save-edit" onClick={handleSaveAgendaItem}>Save Changes</button>

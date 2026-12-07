@@ -73,6 +73,39 @@ const SpeakerTalk = ({ title, hovered }) => {
   );
 };
 
+// Talks belong to the session heading above them, until the next heading or break
+const groupAgendaIntoSessions = (items) => {
+  const blocks = [];
+  items.forEach(item => {
+    const current = blocks[blocks.length - 1];
+    if (item.isSession) {
+      blocks.push({ session: item, talks: [] });
+    } else if (!item.isBreak && current?.session) {
+      current.talks.push(item);
+    } else {
+      blocks.push({ item });
+    }
+  });
+  return blocks;
+};
+
+// One agenda row; the speaker stands in when there is no talk title yet
+const AgendaTalk = ({ item }) => (
+  <div className="agenda-talk">
+    <div className="agenda-time">{item.time}</div>
+    <div className="agenda-talk-details">
+      {item.title?.trim() && <h4 className="agenda-talk-title">{item.title}</h4>}
+      {item.speaker && (
+        <p className="agenda-speaker">
+          <span className="speaker-icon">👤</span>
+          {item.speaker}
+        </p>
+      )}
+      {item.description && <p className="agenda-description">{item.description}</p>}
+    </div>
+  </div>
+);
+
 const AllIslandForum = () => {
   const [hoveredSpeaker, setHoveredSpeaker] = useState(null);
   const [cachedForums] = useState(getCachedForums);
@@ -483,36 +516,37 @@ const AllIslandForum = () => {
                               <span className="day-label">{day || 'Programme'}</span>
                               <MdExpandMore className="forum-day-chevron" size={26} aria-hidden="true" />
                             </summary>
-                            {groupedItems[day].map((item, index) => {
-                              // Sessions show just time and title; speakers and details open from the arrow
-                              const hasDetails = item.speaker || item.description;
-                              const sessionTitle = (
+                            {groupAgendaIntoSessions(groupedItems[day]).map((block, index) => {
+                              if (!block.session) {
+                                return (
+                                  <div key={block.item.id || index} className="agenda-item agenda-session">
+                                    <AgendaTalk item={block.item} />
+                                  </div>
+                                );
+                              }
+                              // Session headings open to show every talk in the session
+                              const { session, talks } = block;
+                              const heading = (
                                 <>
-                                  <div className="agenda-time">{item.time}</div>
-                                  <h4 className="agenda-session-title">{item.title}</h4>
-                                  {hasDetails && <MdExpandMore className="agenda-session-chevron" size={22} aria-hidden="true" />}
+                                  <div className="agenda-time">{session.time}</div>
+                                  <h4 className="agenda-session-title">{session.title}</h4>
+                                  {talks.length > 0 && <MdExpandMore className="agenda-session-chevron" size={22} aria-hidden="true" />}
                                 </>
                               );
-                              if (!hasDetails) {
+                              if (talks.length === 0) {
                                 return (
-                                  <div key={item.id || index} className="agenda-item agenda-session">
-                                    <div className="agenda-session-summary">{sessionTitle}</div>
+                                  <div key={session.id || index} className="agenda-item agenda-session agenda-session-heading">
+                                    <div className="agenda-session-summary">{heading}</div>
                                   </div>
                                 );
                               }
                               return (
-                                <details key={item.id || index} className="agenda-item agenda-session">
-                                  <summary className="agenda-session-summary">{sessionTitle}</summary>
-                                  <div className="agenda-session-details">
-                                    {item.speaker && (
-                                      <p className="agenda-speaker">
-                                        <span className="speaker-icon">👤</span>
-                                        {item.speaker}
-                                      </p>
-                                    )}
-                                    {item.description && (
-                                      <p className="agenda-description">{item.description}</p>
-                                    )}
+                                <details key={session.id || index} className="agenda-item agenda-session agenda-session-heading">
+                                  <summary className="agenda-session-summary">{heading}</summary>
+                                  <div className="agenda-session-talks">
+                                    {talks.map((talk, talkIndex) => (
+                                      <AgendaTalk key={talk.id || talkIndex} item={talk} />
+                                    ))}
                                   </div>
                                 </details>
                               );

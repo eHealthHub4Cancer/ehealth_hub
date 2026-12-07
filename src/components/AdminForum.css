@@ -1375,3 +1375,64 @@
   flex-shrink: 0;
   margin-right: 12px;
 }
+
+/* ========== AGENDA SESSION / BREAK TICK BOXES ========== */
+.admin-forum-container .agenda-type-options {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-forum-container .agenda-type-options label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid #dde5eb;
+  border-radius: 8px;
+  background: #f8fafc;
+  font-weight: 600;
+  color: #1a3e5a;
+  cursor: pointer;
+}
+
+.admin-forum-container .agenda-type-options input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.admin-forum-container .agenda-type-options span {
+  grid-column: 2;
+  font-size: 13px;
+  font-weight: 400;
+  color: #666;
+}
+
+.agenda-type-badge {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.agenda-type-badge.session {
+  background: #1a3e5a;
+  color: #ffffff;
+}
+
+.agenda-type-badge.break {
+  background: #fff1dc;
+  color: #a35a00;
+}
+
+@media (max-width: 768px) {
+  .admin-forum-container .agenda-type-options {
+    grid-template-columns: 1fr;
+  }
+}
