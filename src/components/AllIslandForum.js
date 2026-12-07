@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { getForumData } from '../services/forumService';
 import './AllIslandForum.css';
-import { MdExpandMore } from 'react-icons/md';
+import { MdExpandMore, MdOutlineMic, MdOutlineAccountBalance, MdOutlinePhotoLibrary, MdOpenInNew } from 'react-icons/md';
 
 // Cache of the last forum data, shown instantly on the next visit while
 // fresh data is fetched in the background
@@ -52,6 +52,32 @@ const SpeakerPhoto = ({ speaker }) => {
   return <div className="speaker-photo speaker-initials" aria-hidden="true">{initials}</div>;
 };
 
+const SpeakerTalk = ({ title, hovered }) => {
+  // Correct known separator typos without altering compound words in other titles.
+  const displayTitle = title
+    .replace(/Prostate Cancer\s*-\s*Transformed/gi, 'Prostate Cancer – Transformed')
+    .replace(/CANDLE\s*-\s*Transforming/g, 'CANDLE – Transforming');
+  const [manualOpen, setManualOpen] = useState(null);
+  const open = manualOpen === null ? hovered : manualOpen;
+  useEffect(() => {
+    if (!hovered) setManualOpen(value => value === false ? null : value);
+  }, [hovered]);
+  return (
+    <div className={`speaker-talk-disclosure speaker-talk-preview${open ? ' is-open' : ''}`}>
+      <button type="button" className="speaker-talk-trigger" aria-expanded={open}
+        aria-label={`${open ? 'Collapse' : 'Read full'} talk title: ${displayTitle}`}
+        onClick={() => setManualOpen(!open)}>
+        <span className="speaker-talk-preview-header">
+          <MdOutlineMic size={17} aria-hidden="true" />
+          <span className="speaker-talk-preview-label">Talk</span>
+          <MdExpandMore className="speaker-talk-preview-chevron" size={20} aria-hidden="true" />
+        </span>
+        <span className="speaker-talk-preview-title">{displayTitle}</span>
+      </button>
+    </div>
+  );
+};
+
 // Talks belong to the session heading above them, until the next heading or break
 const groupAgendaIntoSessions = (items) => {
   const blocks = [];
@@ -86,6 +112,7 @@ const AgendaTalk = ({ item }) => (
 );
 
 const AllIslandForum = () => {
+  const [hoveredSpeaker, setHoveredSpeaker] = useState(null);
   const [cachedForums] = useState(getCachedForums);
   const [loading, setLoading] = useState(!cachedForums);
   const [forums, setForums] = useState(cachedForums || []);
@@ -372,7 +399,9 @@ const AllIslandForum = () => {
                 <div className="card-body">
                   <div className="speakers-grid">
                     {currentForum.speakers.map((speaker, index) => (
-                      <div key={speaker.id || index} className="speaker-card">
+                      <div key={`${activeYear}-${speaker.id || index}`} className="speaker-card"
+                        onMouseEnter={() => { if (window.matchMedia('(hover: hover)').matches) setHoveredSpeaker(index); }}
+                        onMouseLeave={() => setHoveredSpeaker(null)}>
                         <SpeakerPhoto speaker={speaker} />
                         <div className="speaker-info">
                           <h4 className="speaker-name">{speaker.name}</h4>
@@ -380,13 +409,7 @@ const AllIslandForum = () => {
                             <p className="speaker-title">{speaker.title}</p>
                           )}
                           {speaker.organization && (
-                            <p className="speaker-org">{speaker.organization}</p>
-                          )}
-                          {speaker.talkTitle && (
-                            <p className="speaker-talk">
-                              <span className="speaker-talk-label">Talk</span>
-                              {speaker.talkTitle}
-                            </p>
+                            <p className="speaker-org"><MdOutlineAccountBalance aria-hidden="true" size={16} /><span>{speaker.organization}</span></p>
                           )}
                           {speaker.bio && (
                             <p className="speaker-bio">{speaker.bio}</p>
@@ -421,6 +444,7 @@ const AllIslandForum = () => {
                             </div>
                           )}
                         </div>
+                        {speaker.talkTitle && <SpeakerTalk title={speaker.talkTitle} hovered={hoveredSpeaker === index} />}
                       </div>
                     ))}
                   </div>
@@ -604,12 +628,14 @@ const AllIslandForum = () => {
             {currentForum.mediaGalleryUrl && (
               <div className="content-card gallery-card">
                 <div className="card-header">
-                  <h3>📷 Photo Gallery</h3>
+                  <h3><MdOutlinePhotoLibrary aria-hidden="true" /> Photo Gallery</h3>
                 </div>
                 <div className="card-body">
                   <p>View photos and highlights from the forum</p>
                   <a href={currentForum.mediaGalleryUrl} target="_blank" rel="noopener noreferrer" className="gallery-btn">
-                    View Gallery
+                    <MdOutlinePhotoLibrary size={19} aria-hidden="true" />
+                    <span>View photo gallery</span>
+                    <MdOpenInNew size={17} aria-hidden="true" />
                   </a>
                 </div>
               </div>
