@@ -8,6 +8,16 @@ import AOS from 'aos';
 import 'aos/dist/aos.css';
 import overviewImage from '../Images/sliders/overview.jpeg';
 
+// Decode entity tokens as text, without rendering member data as HTML.
+const memberText = (value) => String(value || '').replace(
+  /&(?:#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]+);/gi,
+  entity => {
+    const decoder = document.createElement('textarea');
+    decoder.innerHTML = entity;
+    return decoder.value;
+  }
+);
+
 const sabPreviewMembers = [
   { id: 'preview-1', name: 'Prof. Alex Morgan', description: 'Professor of Digital Health, Example University, Ireland' },
   { id: 'preview-2', name: 'Dr. Sam Taylor', description: 'Health Data Scientist, Example Research Institute, United Kingdom' },
@@ -223,10 +233,10 @@ const About = () => {
                     <span className="advisory-avatar"><UserRound size={23} aria-hidden="true" /></span>
                     <div className="member-info">
                       <h4>{member.profile_url ? <a href={member.profile_url} target="_blank" rel="noopener noreferrer" className="member-link">
-                        {member.name}<ArrowUpRight size={16} aria-hidden="true" />
+                        {memberText(member.name)}<ArrowUpRight size={16} aria-hidden="true" />
                         <span className="advisory-sr-only"> (opens in a new tab)</span>
-                      </a> : member.name}</h4>
-                      <p>{member.description}</p>
+                      </a> : memberText(member.name)}</h4>
+                      <p>{memberText(member.description)}</p>
                     </div>
                   </div>
                 ))}

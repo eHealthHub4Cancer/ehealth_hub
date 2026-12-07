@@ -983,3 +983,38 @@
 @media (max-width: 768px) {
   .about-page #advisory-board .advisory-member.advisory-page-hidden { display: none; }
 }
+
+/* Give longer board-member roles the full card width. */
+.about-page #advisory-board .advisory-member {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  background: #fff;
+  border-color: #dfe7ed;
+  border-radius: 10px;
+}
+.about-page #advisory-board .advisory-avatar { width: 36px; height: 36px; }
+.about-page #advisory-board .member-info { display: contents; }
+.about-page #advisory-board .member-info h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #18384f;
+  overflow-wrap: anywhere;
+}
+.about-page #advisory-board .member-info p {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid #edf1f4;
+  color: #3d5669;
+  font-size: .94rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .about-page #advisory-board .advisory-member { padding: 16px; }
+}
