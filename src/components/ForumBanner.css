@@ -1,57 +1,282 @@
-/* Full-width container, matching the home slider */
-.forum-banner-wrapper {
+/* Full-width navy hero, echoing the network theme of the Forum banner */
+.forum-hero {
   position: relative;
   width: 100vw;
   margin-left: calc(-50vw + 50%);
   margin-right: calc(-50vw + 50%);
-  padding-top: 80px; /* clear the fixed navbar */
-  background: #eef1f5;
+  padding: 112px 24px 56px; /* 80px clears the fixed navbar */
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(79, 179, 217, 0.25), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(79, 179, 217, 0.18), transparent 45%),
+    linear-gradient(160deg, #0b2236 0%, #1a3e5a 55%, #0f2c44 100%);
 }
 
-/* Keep the whole banner visible (no cropping) and no taller than the screen */
-.forum-banner-link {
+/* Faint dot grid, like the data network in the banner */
+.forum-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+  pointer-events: none;
+}
+
+/* Slow drifting glow behind the banner */
+.forum-hero-glow {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: 70vw;
+  height: 70vw;
+  max-width: 900px;
+  max-height: 900px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(79, 179, 217, 0.35), transparent 60%);
+  filter: blur(40px);
+  animation: forum-glow-drift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes forum-glow-drift {
+  from { transform: translate(-55%, -50%) scale(1); }
+  to { transform: translate(-45%, -45%) scale(1.1); }
+}
+
+.forum-hero-inner {
+  position: relative;
+  max-width: min(1120px, calc((100vh - 300px) * 1672 / 941));
+  min-width: min(100%, 760px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* "Registration now open" pill */
+.forum-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.forum-hero-pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #5ce1a5;
+  box-shadow: 0 0 0 0 rgba(92, 225, 165, 0.7);
+  animation: forum-pulse 2s infinite;
+}
+
+@keyframes forum-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(92, 225, 165, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(92, 225, 165, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(92, 225, 165, 0); }
+}
+
+/* The banner itself, as a raised card */
+.forum-hero-card {
   display: block;
   width: 100%;
-  max-width: calc((100vh - 160px) * 1672 / 941); /* banner + button fit on screen */
-  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 30px 60px -20px rgba(0, 0, 0, 0.6),
+    0 0 80px -10px rgba(79, 179, 217, 0.45);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-.forum-banner-image {
+.forum-hero-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.25),
+    0 40px 70px -20px rgba(0, 0, 0, 0.65),
+    0 0 100px -5px rgba(79, 179, 217, 0.6);
+}
+
+.forum-hero-image {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.forum-banner-cta {
+/* Glass panel: countdown, key facts and buttons */
+.forum-hero-panel {
+  width: 100%;
   display: flex;
-  justify-content: center;
-  padding: 16px;
-  background: #1a3e5a;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
 }
 
-.forum-banner-button {
-  display: inline-block;
-  padding: 10px 28px;
-  border-radius: 24px;
+.forum-hero-countdown {
+  display: flex;
+  gap: 10px;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 62px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: rgba(11, 34, 54, 0.6);
+  border: 1px solid rgba(79, 179, 217, 0.35);
+}
+
+.countdown-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9fd3ea;
+}
+
+.forum-hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.forum-hero-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.forum-hero-facts svg {
+  color: #4fb3d9;
+}
+
+.forum-hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.forum-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.forum-hero-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Orange from the Forum logo, so Register stands out */
+.forum-hero-btn.primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #f7a531, #e8791d);
+  box-shadow: 0 8px 20px -6px rgba(232, 121, 29, 0.7);
+}
+
+.forum-hero-btn.primary:hover {
+  box-shadow: 0 12px 26px -6px rgba(232, 121, 29, 0.85);
+}
+
+.forum-hero-btn.secondary {
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  background: transparent;
+}
+
+.forum-hero-btn.secondary:hover {
   background: #ffffff;
   color: #1a3e5a;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.forum-banner-button:hover {
-  background: #4fb3d9;
-  color: #ffffff;
+@media (prefers-reduced-motion: reduce) {
+  .forum-hero-glow,
+  .forum-hero-pulse {
+    animation: none;
+  }
 }
 
-@media (max-width: 576px) {
-  .forum-banner-cta {
-    padding: 12px;
+@media (max-width: 1100px) {
+  .forum-hero-panel {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
   }
 
-  .forum-banner-button {
-    padding: 8px 20px;
+  .forum-hero-facts {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .forum-hero {
+    padding: 96px 16px 36px;
+  }
+
+  .forum-hero-inner {
+    gap: 16px;
+  }
+
+  .forum-hero-card {
+    border-radius: 14px;
+  }
+
+  .forum-hero-panel {
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 16px;
+  }
+
+  .forum-hero-facts {
+    flex-direction: column;
+    align-items: center;
     font-size: 0.9rem;
+  }
+
+  .forum-hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .forum-hero-btn {
+    width: 100%;
   }
 }
