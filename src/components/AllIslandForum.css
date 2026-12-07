@@ -1295,3 +1295,245 @@
     transition: none;
   }
 }
+
+/* Speaker card readability. */
+.forum-page .speaker-card {
+  background: #fff;
+  border: 1px solid #dce6ec;
+  border-radius: 14px;
+  padding: 22px;
+  gap: 16px;
+  box-shadow: 0 2px 10px rgba(26, 62, 90, .025);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.forum-page .speaker-name { color: #1a3e5a; font-size: 1.12rem; font-weight: 600; line-height: 1.5; }
+.forum-page .speaker-title { color: #35566d; font-size: .92rem; font-weight: 500; line-height: 1.7; }
+.forum-page .speaker-org {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #4a6375;
+  font-size: .88rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+.forum-page .speaker-org > svg { flex-shrink: 0; margin-top: 4px; color: #52778c; }
+
+/* Refined speaker cards, retaining the original talk and agenda behaviour. */
+.forum-page .speaker-talk {
+  margin-top: 12px;
+  padding: 15px;
+  background: #edf5f8;
+  border: 1px solid #d5e5ed;
+  border-radius: 10px;
+  color: #21475e;
+  font-size: .95rem;
+  font-weight: 500;
+  line-height: 1.75;
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+.forum-page .speaker-talk-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #426e82;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1.6;
+}
+@media (hover: hover) {
+  .forum-page .speaker-card:hover {
+    background: #fff;
+    transform: translateY(-3px);
+    border-color: #9abccc;
+    box-shadow: 0 8px 22px rgba(26, 62, 90, .08);
+  }
+  .forum-page .speaker-card:hover .speaker-talk {
+    background: #1a3e5a;
+    border-color: #1a3e5a;
+    color: #fff;
+  }
+  .forum-page .speaker-card:hover .speaker-talk-label { color: #c3e4ee; }
+}
+.forum-page .speaker-card:focus-within .speaker-talk {
+  background: #1a3e5a;
+  border-color: #1a3e5a;
+  color: #fff;
+}
+.forum-page .speaker-card:focus-within .speaker-talk-label { color: #c3e4ee; }
+@media (max-width: 600px) {
+  .forum-page .speaker-card { padding: 18px; gap: 14px; }
+  .forum-page .speaker-talk { padding: 12px; font-size: .92rem; }
+  .forum-page .speaker-photo { width: 58px; height: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forum-page .speaker-card,
+  .forum-page .speaker-talk { transition: none; }
+  .forum-page .speaker-card:hover { transform: none; }
+}
+
+/* Full-width talk reveal with a smooth intrinsic-height transition. */
+.forum-page .speaker-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+}
+.forum-page .speaker-talk-disclosure {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border: 1px solid #d5e5ed;
+  border-radius: 10px;
+  background: #edf5f8;
+  overflow: hidden;
+}
+.forum-page .speaker-talk-trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  gap: 9px;
+  border: 0;
+  background: transparent;
+  color: #285d72;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.forum-page .speaker-talk-trigger > svg { flex-shrink: 0; }
+.forum-page .speaker-talk-trigger > svg:last-child {
+  margin-left: auto;
+  transition: transform 280ms ease;
+}
+.forum-page .speaker-talk-trigger[aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
+.forum-page .speaker-talk-trigger:hover { background: #e3eef4; }
+.forum-page .speaker-talk-trigger:focus-visible { outline: 2px solid #287d8c; outline-offset: -3px; }
+.forum-page .speaker-talk-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 300ms ease, opacity 240ms ease, visibility 300ms;
+}
+.forum-page .speaker-talk-disclosure.is-open .speaker-talk-reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+.forum-page .speaker-talk-inner { min-height: 0; overflow: hidden; }
+.forum-page .speaker-card .speaker-talk {
+  margin: 0;
+  padding: 0 14px 15px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #21475e;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forum-page .speaker-talk-reveal,
+  .forum-page .speaker-talk-trigger > svg:last-child { transition: none; }
+}
+
+/* Compact social links that do not stretch across the name column on mobile. */
+.forum-page .speaker-links {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.forum-page .speaker-link.linkedin,
+.forum-page .speaker-link.website {
+  width: auto;
+  min-height: 40px;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #d5e1e9;
+  border-radius: 7px;
+  background: #f5f8fa;
+  color: #29546e;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.forum-page .speaker-link > svg { width: 17px; height: 17px; flex-shrink: 0; }
+.forum-page .speaker-link.linkedin > svg { color: #0a66c2; }
+.forum-page .speaker-link.linkedin:hover,
+.forum-page .speaker-link.website:hover {
+  background: #e8f0f5;
+  border-color: #9cb8cb;
+  color: #183e57;
+  transform: none;
+  box-shadow: none;
+}
+.forum-page .speaker-link:focus-visible { outline: 2px solid #287d8c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .forum-page .speaker-link { transition: none; }
+}
+
+/* A balanced gallery callout with a clear external-link action. */
+.forum-page .gallery-card .card-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.forum-page .gallery-card .card-header h3 > svg { flex-shrink: 0; }
+.forum-page .gallery-card .card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  text-align: left;
+}
+.forum-page .gallery-card .card-body p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #40596c;
+}
+.forum-page .gallery-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 11px 18px;
+  border: 1px solid #215470;
+  border-radius: 8px;
+  background: #215470;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.forum-page .gallery-btn > svg { flex-shrink: 0; }
+.forum-page .gallery-btn:hover {
+  background: #183e57;
+  border-color: #183e57;
+  color: #fff;
+  transform: none;
+  box-shadow: 0 3px 10px rgba(26, 62, 90, .15);
+  text-decoration: none;
+}
+.forum-page .gallery-btn:focus-visible { outline: 2px solid #287d8c; outline-offset: 4px; }
+@media (max-width: 600px) {
+  .forum-page .gallery-card .card-body { align-items: stretch; flex-direction: column; gap: 14px; }
+  .forum-page .gallery-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forum-page .gallery-btn { transition: none; }
+}
+@media print {
+  .forum-page .gallery-btn { display: none; }
+}
