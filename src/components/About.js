@@ -3,33 +3,14 @@ import { Link } from 'react-router-dom';
 import { Users, UserRound, ArrowUpRight, Wrench, RefreshCw } from 'lucide-react';
 import './About.css';
 import { MdOutlineCampaign, MdOutlineSchool, MdOutlineHub, MdOutlineBiotech, MdOutlineGroups, MdOutlineInsights } from 'react-icons/md';
-import { getSabMembers } from './api';
+import useSabMembers from './useSabMembers';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import overviewImage from '../Images/sliders/overview.jpeg';
 
 const About = () => {
-  const [advisoryMembers, setAdvisoryMembers] = useState([]);
-  const [advisoryLoading, setAdvisoryLoading] = useState(true);
-  const [advisoryError, setAdvisoryError] = useState(false);
-  const [advisoryRetry, setAdvisoryRetry] = useState(0);
+  const { members: advisoryMembers, loading: advisoryLoading, error: advisoryError, retry: retryAdvisory } = useSabMembers();
   const advisoryPageCount = Math.ceil(advisoryMembers.length / 3);
-  useEffect(() => {
-    const controller = new AbortController();
-    setAdvisoryLoading(true);
-    setAdvisoryError(false);
-    getSabMembers({ signal: controller.signal }).then(members => {
-      if (!controller.signal.aborted) {
-        setAdvisoryMembers(members);
-        setAdvisoryPage(0);
-      }
-    }).catch(error => {
-      if (!controller.signal.aborted) setAdvisoryError(/\b404\b/.test(error.message) ? 'unavailable' : 'error');
-    }).finally(() => {
-      if (!controller.signal.aborted) setAdvisoryLoading(false);
-    });
-    return () => controller.abort();
-  }, [advisoryRetry]);
   const [activeSection, setActiveSection] = useState('about');
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll('.about-page .content-section'));
@@ -42,6 +23,9 @@ const About = () => {
     return () => window.removeEventListener('scroll', update);
   }, []);
   const [advisoryPage, setAdvisoryPage] = useState(0);
+  useEffect(() => {
+    setAdvisoryPage(page => Math.min(page, Math.max(0, advisoryPageCount - 1)));
+  }, [advisoryPageCount]);
   const [advisoryPaused, setAdvisoryPaused] = useState(false);
   const [advisoryHovered, setAdvisoryHovered] = useState(false);
   const [advisoryFocused, setAdvisoryFocused] = useState(false);
@@ -214,7 +198,7 @@ const About = () => {
                   <p>{advisoryError === 'unavailable'
                     ? 'Our advisory board section is being updated. Please check back soon.'
                     : 'We couldn’t load the advisory board right now. Please try again in a moment.'}</p>
-                  <button type="button" className="advisory-retry" onClick={() => setAdvisoryRetry(value => value + 1)}><RefreshCw size={16} aria-hidden="true" />Try again</button>
+                  <button type="button" className="advisory-retry" onClick={retryAdvisory}><RefreshCw size={16} aria-hidden="true" />Try again</button>
                 </div>}
                 {!advisoryLoading && !advisoryError && advisoryMembers.length === 0 && <p>Advisory board members will be listed here soon.</p>}
                 {advisoryMembers.map((member, index) => (

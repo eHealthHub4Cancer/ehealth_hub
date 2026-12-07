@@ -6,6 +6,7 @@ import { getSabMembers } from './api';
 jest.mock('./api', () => ({ getSabMembers: jest.fn() }));
 jest.mock('aos', () => ({ init: jest.fn() }));
 beforeEach(() => {
+  localStorage.clear();
   window.matchMedia = jest.fn(() => ({ matches: false, addEventListener: jest.fn(), removeEventListener: jest.fn() }));
   window.IntersectionObserver = jest.fn(() => ({ observe: jest.fn(), disconnect: jest.fn() }));
 });
