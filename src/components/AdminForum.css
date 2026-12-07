@@ -344,12 +344,37 @@
     grid-column: 1 / -1;
   }
   
-  .add-item-form.speaker-form {
-    grid-template-columns: 1fr 1fr;
+  /* AdminNews.css makes every .add-item-form a single flex row; keep these forms as grids */
+  .admin-forum-container .add-item-form.agenda-form,
+  .admin-forum-container .add-item-form.speaker-form,
+  .admin-forum-container .add-item-form.sponsor-form {
+    display: grid;
+    align-items: start;
   }
-  
-  .add-item-form.speaker-form textarea {
+
+  .admin-forum-container .add-item-form.speaker-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .admin-forum-container .add-item-form.speaker-form .speaker-talk-input {
+    grid-column: span 2;
+  }
+
+  .admin-forum-container .add-item-form.speaker-form textarea,
+  .admin-forum-container .add-item-form.speaker-form .btn-add,
+  .admin-forum-container .add-item-form.speaker-form .edit-buttons {
     grid-column: 1 / -1;
+  }
+
+  .admin-forum-container .add-item-form.speaker-form .btn-add {
+    justify-self: end;
+  }
+
+  .admin-forum-container .add-item-form input,
+  .admin-forum-container .add-item-form textarea,
+  .admin-forum-container .add-item-form select {
+    width: 100%;
+    min-width: 0;
   }
   
   /* ========== SPONSOR FORM ========== */
@@ -1106,9 +1131,13 @@
       grid-template-columns: 1fr;
     }
   
-    .add-item-form.speaker-form,
-    .add-item-form.sponsor-form {
+    .admin-forum-container .add-item-form.speaker-form,
+    .admin-forum-container .add-item-form.sponsor-form {
       grid-template-columns: 1fr;
+    }
+
+    .admin-forum-container .add-item-form.speaker-form .speaker-talk-input {
+      grid-column: auto;
     }
   }
   
@@ -1129,7 +1158,7 @@
       grid-template-columns: 1fr;
     }
 
-    .add-item-form.agenda-form {
+    .admin-forum-container .add-item-form.agenda-form {
       grid-template-columns: 1fr;
     }
 

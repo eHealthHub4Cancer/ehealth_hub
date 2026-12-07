@@ -1754,13 +1754,14 @@ const AdminForum = () => {
                 />
                 <input
                   type="text"
+                  className="speaker-talk-input"
                   placeholder="Talk title (optional)"
                   value={newSpeaker.talkTitle}
                   onChange={(e) => setNewSpeaker({ ...newSpeaker, talkTitle: e.target.value })}
                 />
                 <input
                   type="url"
-                  placeholder="Photo URL from imgbb, e.g. https://i.ibb.co/... (optional)"
+                  placeholder="Photo URL - imgbb (optional)"
                   value={newSpeaker.photo}
                   onChange={(e) => setNewSpeaker({ ...newSpeaker, photo: e.target.value })}
                 />
