@@ -1141,7 +1141,7 @@
 }
 
 /* ========== COLLAPSIBLE AGENDA SESSIONS ========== */
-/* Each session shows time and title; speakers and details open from the arrow */
+/* Session headings open to show their talks; other rows are plain */
 .forum-page .agenda-session {
   display: block;
   padding: 0;
@@ -1168,7 +1168,6 @@
 
 .forum-page details.agenda-session:hover,
 .forum-page details.agenda-session[open] {
-  background: #ffffff;
   box-shadow: 0 4px 14px rgba(26, 62, 90, 0.08);
 }
 
@@ -1198,9 +1197,53 @@
   border-radius: 12px;
 }
 
-/* Lines up with the title column */
-.forum-page .agenda-session-details {
-  padding: 0 64px 18px 164px;
+/* Session headings stand out from the standalone rows like breaks */
+.forum-page .agenda-session-heading {
+  background: #eaf3f8;
+}
+
+.forum-page .agenda-session-heading .agenda-session-title {
+  color: #1a3e5a;
+  font-weight: 700;
+}
+
+/* A plain agenda row: time, then title, speaker and description */
+.forum-page .agenda-talk {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  padding: 16px 20px;
+}
+
+.forum-page .agenda-talk .agenda-time {
+  padding-top: 0;
+}
+
+.forum-page .agenda-talk-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 6px;
+}
+
+.forum-page .agenda-talk-details > :last-child {
+  margin-bottom: 0;
+}
+
+/* Talks inside an open session, divided by thin lines */
+.forum-page .agenda-session-talks {
+  margin: 0 12px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+/* Inset by the list margin so times and titles line up with the headings */
+.forum-page .agenda-session-talks .agenda-talk {
+  padding: 14px 8px;
+}
+
+.forum-page .agenda-session-talks .agenda-talk + .agenda-talk {
+  border-top: 1px solid #e3ebf1;
 }
 
 /* ========== SPEAKER PHOTOS & TALK TITLES ========== */
@@ -1280,8 +1323,20 @@
     font-size: 16px;
   }
 
-  .forum-page .agenda-session-details {
-    padding: 0 16px 16px;
+  .forum-page .agenda-talk {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 14px 16px;
+  }
+
+  .forum-page .agenda-talk .agenda-time {
+    padding-bottom: 0;
+    border-bottom: none;
+    font-size: 14px;
+  }
+
+  .forum-page .agenda-session-talks {
+    margin: 0 8px 8px;
   }
 
   .forum-page .speaker-photo {
