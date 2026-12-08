@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.7e75f31c.css",
-    "main.js": "/static/js/main.d43c59ae.js",
+    "main.js": "/static/js/main.54bce63c.js",
     "static/js/453.6411f75a.chunk.js": "/static/js/453.6411f75a.chunk.js",
     "static/media/all_island_2026.jpg": "/static/media/all_island_2026.5e5b63889e1746e0c8d4.jpg",
     "static/media/Cancer-Research-UL.jpg": "/static/media/Cancer-Research-UL.cea648545bb9e86a250a.jpg",
@@ -16,10 +16,10 @@
     "static/media/QUB_logo.jpg": "/static/media/QUB_logo.c99cde69bcc13566a734.jpg",
     "static/media/DELL.PNG": "/static/media/DELL.58dd732f2620408c3364.PNG",
     "static/media/ul-research-centre-Clifford_Culhane2.jpeg": "/static/media/ul-research-centre-Clifford_Culhane2.fbf9a92e530704d2159f.jpeg",
-    "static/media/all_island_2027_banner.jpg": "/static/media/all_island_2027_banner.cfb515ecc01264b7d9c7.jpg",
+    "static/media/all_island_2027_banner.jpg": "/static/media/all_island_2027_banner.540dce996ed991670334.jpg",
     "static/media/2022_OHDSI_meeting_WashingtonDC.jpg": "/static/media/2022_OHDSI_meeting_WashingtonDC.2647284557aa5fef210f.jpg",
-    "static/media/all_island_2027_banner_mobile.jpg": "/static/media/all_island_2027_banner_mobile.b6062324e6eeb06b676b.jpg",
     "static/media/ehealth-people.jpeg": "/static/media/ehealth-people.2c4c2e23eb28eb13352d.jpeg",
+    "static/media/all_island_2027_banner_mobile.jpg": "/static/media/all_island_2027_banner_mobile.a076b74abd2577912602.jpg",
     "static/media/NSRP_Correct.jpg": "/static/media/NSRP_Correct.6d8eef75a0df9ef0a390.jpg",
     "static/media/eHealthHub_logo.png": "/static/media/eHealthHub_logo.f62372b947784763e8f9.png",
     "static/media/Computer_Stockphoto.PNG": "/static/media/Computer_Stockphoto.37b9c65d341945a446b4.PNG",
@@ -39,11 +39,11 @@
     "static/media/slick.woff": "/static/media/slick.295183786cd8a1389865.woff",
     "static/media/eu-flag.svg": "/static/media/eu-flag.a9f5277cdec7b2b059090d4af78b2370.svg",
     "main.7e75f31c.css.map": "/static/css/main.7e75f31c.css.map",
-    "main.d43c59ae.js.map": "/static/js/main.d43c59ae.js.map",
+    "main.54bce63c.js.map": "/static/js/main.54bce63c.js.map",
     "453.6411f75a.chunk.js.map": "/static/js/453.6411f75a.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.7e75f31c.css",
-    "static/js/main.d43c59ae.js"
+    "static/js/main.54bce63c.js"
   ]
 }
